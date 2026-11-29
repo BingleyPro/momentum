@@ -3027,4 +3027,7 @@ transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -112
 [node name="Generated_W_-46_4m6" parent="WallGenerator/GeneratedWalls" unique_id=414066859 instance=ExtResource("3_vxcwb")]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -120, -102, -42)
 
+[node name="Wall5" parent="." unique_id=579047347 instance=ExtResource("3_vxcwb")]
+transform = Transform3D(1.1924881e-08, 0, 1, 0, 1, 0, -1, 0, 1.1924881e-08, -60, 1, -42)
+
 [editable path="Node3D/Floor16"]
