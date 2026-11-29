@@ -17,7 +17,7 @@ This is a 3D game built in Godot. My goal is for it to be a game with fun moment
 
 ### Levels
 
-There are currently three levels. Level 1 introduces you to the basics, level 2 introduces some aerial mechanics, and the level 3 introduces breakable glass and speed gates.
+There are currently four levels. Level 1 introduces you to the basics, level 2 introduces some aerial mechanics, level 3 introduces breakable glass and speed gates, and level 4 introduces coloured lighting and mechanics.
 
 ## Why I made it
 
