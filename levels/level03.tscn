@@ -439,43 +439,43 @@ floor_root = NodePath("../Floors")
 
 [node name="GeneratedWalls" type="Node3D" parent="WallGenerator" unique_id=904144345]
 
-[node name="Generated_N_-91_8m" type="StaticBody3D" parent="WallGenerator/GeneratedWalls" unique_id=1795207698 instance=ExtResource("5_op2ih")]
+[node name="Generated_N_-91_8m" parent="WallGenerator/GeneratedWalls" unique_id=1795207698 instance=ExtResource("5_op2ih")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -91, -5, 30)
 
-[node name="Generated_N_-83_8m" type="StaticBody3D" parent="WallGenerator/GeneratedWalls" unique_id=2042749964 instance=ExtResource("5_op2ih")]
+[node name="Generated_N_-83_8m" parent="WallGenerator/GeneratedWalls" unique_id=2042749964 instance=ExtResource("5_op2ih")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -83, -5, 30)
 
-[node name="Generated_N_-75_8m" type="StaticBody3D" parent="WallGenerator/GeneratedWalls" unique_id=1537947337 instance=ExtResource("5_op2ih")]
+[node name="Generated_N_-75_8m" parent="WallGenerator/GeneratedWalls" unique_id=1537947337 instance=ExtResource("5_op2ih")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -75, -5, 30)
 
-[node name="Generated_N_-67_8m" type="StaticBody3D" parent="WallGenerator/GeneratedWalls" unique_id=1389507769 instance=ExtResource("5_op2ih")]
+[node name="Generated_N_-67_8m" parent="WallGenerator/GeneratedWalls" unique_id=1389507769 instance=ExtResource("5_op2ih")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -67, -5, 30)
 
-[node name="Generated_N_-51_8m" type="StaticBody3D" parent="WallGenerator/GeneratedWalls" unique_id=1365071263 instance=ExtResource("5_op2ih")]
+[node name="Generated_N_-51_8m" parent="WallGenerator/GeneratedWalls" unique_id=1365071263 instance=ExtResource("5_op2ih")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -51, -5, 30)
 
 [node name="Generated_N_-51_8m3" parent="WallGenerator/GeneratedWalls" unique_id=612753978 instance=ExtResource("5_op2ih")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -55, -5, 30)
 
-[node name="Generated_N_-43_4m" type="StaticBody3D" parent="WallGenerator/GeneratedWalls" unique_id=1580937847 instance=ExtResource("6_816ur")]
+[node name="Generated_N_-43_4m" parent="WallGenerator/GeneratedWalls" unique_id=1580937847 instance=ExtResource("6_816ur")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -43, -5, 30)
 
-[node name="Generated_S_-91_8m" type="StaticBody3D" parent="WallGenerator/GeneratedWalls" unique_id=755573385 instance=ExtResource("5_op2ih")]
+[node name="Generated_S_-91_8m" parent="WallGenerator/GeneratedWalls" unique_id=755573385 instance=ExtResource("5_op2ih")]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -83, -5, 34)
 
-[node name="Generated_S_-83_8m" type="StaticBody3D" parent="WallGenerator/GeneratedWalls" unique_id=1046988433 instance=ExtResource("5_op2ih")]
+[node name="Generated_S_-83_8m" parent="WallGenerator/GeneratedWalls" unique_id=1046988433 instance=ExtResource("5_op2ih")]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -75, -5, 34)
 
-[node name="Generated_S_-75_8m" type="StaticBody3D" parent="WallGenerator/GeneratedWalls" unique_id=1752547633 instance=ExtResource("5_op2ih")]
+[node name="Generated_S_-75_8m" parent="WallGenerator/GeneratedWalls" unique_id=1752547633 instance=ExtResource("5_op2ih")]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -67, -5, 34)
 
-[node name="Generated_S_-67_8m" type="StaticBody3D" parent="WallGenerator/GeneratedWalls" unique_id=422216662 instance=ExtResource("5_op2ih")]
+[node name="Generated_S_-67_8m" parent="WallGenerator/GeneratedWalls" unique_id=422216662 instance=ExtResource("5_op2ih")]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -59, -5, 34)
 
-[node name="Generated_S_-59_4m" type="StaticBody3D" parent="WallGenerator/GeneratedWalls" unique_id=498146536 instance=ExtResource("6_816ur")]
+[node name="Generated_S_-59_4m" parent="WallGenerator/GeneratedWalls" unique_id=498146536 instance=ExtResource("6_816ur")]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -55, -5, 34)
 
-[node name="Generated_S_-43_4m" type="StaticBody3D" parent="WallGenerator/GeneratedWalls" unique_id=1090132502 instance=ExtResource("6_816ur")]
+[node name="Generated_S_-43_4m" parent="WallGenerator/GeneratedWalls" unique_id=1090132502 instance=ExtResource("6_816ur")]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -39, -5, 34)
 
 [node name="Generated_S_-43_4m2" parent="WallGenerator/GeneratedWalls" unique_id=1850423945 instance=ExtResource("6_816ur")]
@@ -484,77 +484,77 @@ transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -43,
 [node name="Generated_S_-43_4m3" parent="WallGenerator/GeneratedWalls" unique_id=200010365 instance=ExtResource("6_816ur")]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -51, -5, 34)
 
-[node name="Generated_N_-59_4m" type="StaticBody3D" parent="WallGenerator/GeneratedWalls" unique_id=581302053 instance=ExtResource("6_816ur")]
+[node name="Generated_N_-59_4m" parent="WallGenerator/GeneratedWalls" unique_id=581302053 instance=ExtResource("6_816ur")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -59, -5, 18)
 
-[node name="Generated_W_18_8m" type="StaticBody3D" parent="WallGenerator/GeneratedWalls" unique_id=1734789256 instance=ExtResource("5_op2ih")]
+[node name="Generated_W_18_8m" parent="WallGenerator/GeneratedWalls" unique_id=1734789256 instance=ExtResource("5_op2ih")]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -59, -5, 26)
 
-[node name="Generated_W_26_4m" type="StaticBody3D" parent="WallGenerator/GeneratedWalls" unique_id=1402083041 instance=ExtResource("6_816ur")]
+[node name="Generated_W_26_4m" parent="WallGenerator/GeneratedWalls" unique_id=1402083041 instance=ExtResource("6_816ur")]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -59, -5, 30)
 
-[node name="Generated_E_18_8m" type="StaticBody3D" parent="WallGenerator/GeneratedWalls" unique_id=1559324787 instance=ExtResource("5_op2ih")]
+[node name="Generated_E_18_8m" parent="WallGenerator/GeneratedWalls" unique_id=1559324787 instance=ExtResource("5_op2ih")]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -55, -5, 18)
 
 [node name="Generated_E_18_8m2" parent="WallGenerator/GeneratedWalls" unique_id=857201899 instance=ExtResource("5_op2ih")]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -55, -5, 23)
 
-[node name="Generated_W_30_4m2" type="StaticBody3D" parent="WallGenerator/GeneratedWalls" unique_id=2001510866 instance=ExtResource("6_816ur")]
+[node name="Generated_W_30_4m2" parent="WallGenerator/GeneratedWalls" unique_id=2001510866 instance=ExtResource("6_816ur")]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -91, -5, 34)
 
-[node name="Generated_N_-59_8m" type="StaticBody3D" parent="WallGenerator/GeneratedWalls" unique_id=1664120812 instance=ExtResource("5_op2ih")]
+[node name="Generated_N_-59_8m" parent="WallGenerator/GeneratedWalls" unique_id=1664120812 instance=ExtResource("5_op2ih")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -59, 0, -2)
 
-[node name="Generated_N_-51_8m2" type="StaticBody3D" parent="WallGenerator/GeneratedWalls" unique_id=915810128 instance=ExtResource("5_op2ih")]
+[node name="Generated_N_-51_8m2" parent="WallGenerator/GeneratedWalls" unique_id=915810128 instance=ExtResource("5_op2ih")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -51, 0, -2)
 
-[node name="Generated_N_-43_8m" type="StaticBody3D" parent="WallGenerator/GeneratedWalls" unique_id=793418594 instance=ExtResource("5_op2ih")]
+[node name="Generated_N_-43_8m" parent="WallGenerator/GeneratedWalls" unique_id=793418594 instance=ExtResource("5_op2ih")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -43, 0, -2)
 
-[node name="Generated_N_-35_8m" type="StaticBody3D" parent="WallGenerator/GeneratedWalls" unique_id=957184419 instance=ExtResource("5_op2ih")]
+[node name="Generated_N_-35_8m" parent="WallGenerator/GeneratedWalls" unique_id=957184419 instance=ExtResource("5_op2ih")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -35, 0, -2)
 
-[node name="Generated_N_-27_8m" type="StaticBody3D" parent="WallGenerator/GeneratedWalls" unique_id=684078854 instance=ExtResource("5_op2ih")]
+[node name="Generated_N_-27_8m" parent="WallGenerator/GeneratedWalls" unique_id=684078854 instance=ExtResource("5_op2ih")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -27, 0, -2)
 
-[node name="Generated_N_-19_8m" type="StaticBody3D" parent="WallGenerator/GeneratedWalls" unique_id=566941489 instance=ExtResource("5_op2ih")]
+[node name="Generated_N_-19_8m" parent="WallGenerator/GeneratedWalls" unique_id=566941489 instance=ExtResource("5_op2ih")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -19, 0, -2)
 
-[node name="Generated_N_-11_8m" type="StaticBody3D" parent="WallGenerator/GeneratedWalls" unique_id=358494304 instance=ExtResource("5_op2ih")]
+[node name="Generated_N_-11_8m" parent="WallGenerator/GeneratedWalls" unique_id=358494304 instance=ExtResource("5_op2ih")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -11, 0, -2)
 
-[node name="Generated_N_-3_4m" type="StaticBody3D" parent="WallGenerator/GeneratedWalls" unique_id=1899771383 instance=ExtResource("6_816ur")]
+[node name="Generated_N_-3_4m" parent="WallGenerator/GeneratedWalls" unique_id=1899771383 instance=ExtResource("6_816ur")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3, 0, -2)
 
-[node name="Generated_S_-55_8m" type="StaticBody3D" parent="WallGenerator/GeneratedWalls" unique_id=2046151361 instance=ExtResource("5_op2ih")]
+[node name="Generated_S_-55_8m" parent="WallGenerator/GeneratedWalls" unique_id=2046151361 instance=ExtResource("5_op2ih")]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -47, 0, 2)
 
-[node name="Generated_S_-47_8m" type="StaticBody3D" parent="WallGenerator/GeneratedWalls" unique_id=335971434 instance=ExtResource("5_op2ih")]
+[node name="Generated_S_-47_8m" parent="WallGenerator/GeneratedWalls" unique_id=335971434 instance=ExtResource("5_op2ih")]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -39, 0, 2)
 
-[node name="Generated_S_-39_8m" type="StaticBody3D" parent="WallGenerator/GeneratedWalls" unique_id=358240285 instance=ExtResource("5_op2ih")]
+[node name="Generated_S_-39_8m" parent="WallGenerator/GeneratedWalls" unique_id=358240285 instance=ExtResource("5_op2ih")]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -31, 0, 2)
 
-[node name="Generated_S_-31_8m" type="StaticBody3D" parent="WallGenerator/GeneratedWalls" unique_id=1780794767 instance=ExtResource("5_op2ih")]
+[node name="Generated_S_-31_8m" parent="WallGenerator/GeneratedWalls" unique_id=1780794767 instance=ExtResource("5_op2ih")]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -23, 0, 2)
 
-[node name="Generated_S_-23_8m" type="StaticBody3D" parent="WallGenerator/GeneratedWalls" unique_id=2004193861 instance=ExtResource("5_op2ih")]
+[node name="Generated_S_-23_8m" parent="WallGenerator/GeneratedWalls" unique_id=2004193861 instance=ExtResource("5_op2ih")]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -15, 0, 2)
 
-[node name="Generated_S_-15_8m" type="StaticBody3D" parent="WallGenerator/GeneratedWalls" unique_id=60693925 instance=ExtResource("5_op2ih")]
+[node name="Generated_S_-15_8m" parent="WallGenerator/GeneratedWalls" unique_id=60693925 instance=ExtResource("5_op2ih")]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -7, 0, 2)
 
-[node name="Generated_S_-7_8m" type="StaticBody3D" parent="WallGenerator/GeneratedWalls" unique_id=312652804 instance=ExtResource("5_op2ih")]
+[node name="Generated_S_-7_8m" parent="WallGenerator/GeneratedWalls" unique_id=312652804 instance=ExtResource("5_op2ih")]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 1, 0, 2)
 
-[node name="Generated_E_-2_4m" type="StaticBody3D" parent="WallGenerator/GeneratedWalls" unique_id=1969652291 instance=ExtResource("6_816ur")]
+[node name="Generated_E_-2_4m" parent="WallGenerator/GeneratedWalls" unique_id=1969652291 instance=ExtResource("6_816ur")]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 1, 0, -2)
 
-[node name="Generated_W_-2_8m" type="StaticBody3D" parent="WallGenerator/GeneratedWalls" unique_id=1866849142 instance=ExtResource("5_op2ih")]
+[node name="Generated_W_-2_8m" parent="WallGenerator/GeneratedWalls" unique_id=1866849142 instance=ExtResource("5_op2ih")]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -59, 0, 6)
 
-[node name="Generated_W_6_4m" type="StaticBody3D" parent="WallGenerator/GeneratedWalls" unique_id=376574992 instance=ExtResource("6_816ur")]
+[node name="Generated_W_6_4m" parent="WallGenerator/GeneratedWalls" unique_id=376574992 instance=ExtResource("6_816ur")]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -59, 0, 10)
 
-[node name="Generated_E_2_8m" type="StaticBody3D" parent="WallGenerator/GeneratedWalls" unique_id=1201729940 instance=ExtResource("5_op2ih")]
+[node name="Generated_E_2_8m" parent="WallGenerator/GeneratedWalls" unique_id=1201729940 instance=ExtResource("5_op2ih")]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -55, 0, 2)

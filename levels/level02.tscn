@@ -75,6 +75,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2, 0, 4)
 
 [node name="Floor3" parent="Environment" unique_id=976935376 instance=ExtResource("3_8yqd8")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2, 0, 8)
+constant_linear_velocity = Vector3(0.04, 0, 0)
 
 [node name="Floor4" parent="Environment" unique_id=1344654411 instance=ExtResource("3_8yqd8")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2, 0, 12)

@@ -17,6 +17,8 @@ const WALL_SCENES = {
 	8: preload("res://building/wall_8m.tscn")
 }
 
+const DOOR_FRAME_2M = preload("res://building/door_frame_2m.tscn")
+
 const GRID_SIZE = 1.0
 const WALL_HEIGHT = 2.0
 
@@ -38,7 +40,13 @@ const WALL_HEIGHT = 2.0
 
 @export_group("Ramp Settings")
 
+## The parent node to the ramps to use.
 @export var ramp_root: Node3D
+
+@export_group("Doorway Settings")
+
+## The parent nodoe to the doorways to use.
+@export var doorway_root: Node3D
 
 @export_group("Actions")
 
@@ -71,6 +79,11 @@ func regenerate_walls() -> void:
 		GenerationMode.AREA:
 			generate_from_area()
 			
+	var doorway_markers: Array[DoorwayMarker] = []
+	
+	if doorway_root != null:
+		collect_doorway_markers(doorway_root, doorway_markers)
+			
 	var total_walls = 0
 	
 	for layer_key in layers:
@@ -79,7 +92,7 @@ func regenerate_walls() -> void:
 		var cells = layer["cells"]
 		var base_y = layer["base_y"]
 		
-		generate_layer_walls(cells, base_y, generated_walls)
+		generate_layer_walls(cells, base_y, generated_walls, doorway_markers)
 		
 	total_walls = generated_walls.get_child_count()
 	
@@ -187,9 +200,32 @@ func find_collision_shape(node: Node) -> CollisionShape3D:
 	return null
 	
 func generate_from_area() -> void:
-	return
+	if area_corner_a == null or area_corner_b == null:
+		return
+		
+	var a = to_local(area_corner_a.global_position)
+	var b = to_local(area_corner_b.global_position)
 	
-func generate_layer_walls(cells: Dictionary, base_y: float, parent: Node3D) -> void:
+	var min_x = roundi(minf(a.x, b.x) / GRID_SIZE)
+	var max_x = roundi(maxf(a.x, b.x) / GRID_SIZE)
+	
+	var min_z = roundi(minf(a.z, b.z) / GRID_SIZE)
+	var max_z = roundi(maxf(a.z, b.z) / GRID_SIZE)
+	
+	var cells: Dictionary = {}
+	
+	for x in range(min_x, max_x):
+		for z in range(min_z, max_z):
+			cells[Vector2i(x, z)] = true
+			
+	var layer_key = roundi(area_base_y * 100)
+	
+	layers[layer_key] = {
+		"base_y": area_base_y,
+		"cells": cells
+	}
+	
+func generate_layer_walls(cells: Dictionary, base_y: float, parent: Node3D, doorways: Array[DoorwayMarker]) -> void:
 	var edge_groups = {}
 	
 	for cell in cells:
@@ -234,12 +270,12 @@ func generate_layer_walls(cells: Dictionary, base_y: float, parent: Node3D) -> v
 				previous = current
 				continue
 				
-			create_wall_run(side, line, run_start, previous + 1, base_y, parent)
+			create_wall_run(side, line, run_start, previous + 1, base_y, parent, doorways)
 			
 			run_start = current
 			previous = current
 			
-		create_wall_run(side, line, run_start, previous + 1, base_y, parent)
+		create_wall_run(side, line, run_start, previous + 1, base_y, parent, doorways)
 			
 func add_edge(groups: Dictionary, key: String, position: int) -> void:
 	if not groups.has(key):
@@ -247,13 +283,40 @@ func add_edge(groups: Dictionary, key: String, position: int) -> void:
 		
 	groups[key].append(position)
 	
-func create_wall_run(side: String, line: int, start: int, end: int, base_y: float, parent: Node3D) -> void:
-	var remaining = end - start
+func create_wall_run(side: String, line: int, start: int, end: int, base_y: float, parent: Node3D, doorways: Array[DoorwayMarker]) -> void:
+	var openings = get_doorway_openings(side, line, start, end, base_y, doorways)
+	
 	var current_position = start
 	
-	# Use the largest avaiable wall scenes
-	# e.g 13m -> 8m + 4m + 1m
-	while remaining > 0:
+	for opening in openings:
+		var opening_start = opening.x
+		var opening_end = opening.y
+		
+		if opening_end <= current_position:
+			continue
+			
+		var wall_end = mini(opening_start, end)
+		
+		while current_position < wall_end:
+			var remaining = wall_end - current_position
+			var segment_length = 1
+			
+			for candidate in [8, 4, 2, 1]:
+				if candidate <= remaining:
+					segment_length = candidate
+					break
+					
+			create_wall_segment(side, line, current_position, segment_length, base_y, parent)
+			
+			current_position += segment_length
+		
+		if opening_end - opening_start == 2:
+			create_door_frame(side, line, opening_start, base_y, parent)
+		
+		current_position = maxi(current_position, opening_end)
+		
+	while current_position < end:
+		var remaining = end - current_position
 		var segment_length = 1
 		
 		for candidate in [8, 4, 2, 1]:
@@ -264,8 +327,7 @@ func create_wall_run(side: String, line: int, start: int, end: int, base_y: floa
 		create_wall_segment(side, line, current_position, segment_length, base_y, parent)
 		
 		current_position += segment_length
-		remaining -= segment_length
-		
+			
 func create_wall_segment(side: String, line: int, start: int, length: int, base_y: float, parent: Node3D) -> void:
 	var scene: PackedScene = WALL_SCENES[length]
 	
@@ -404,3 +466,84 @@ func generate_ramp_side(ramp: CSGPolygon3D, start: Vector2, ramp_length: float, 
 		
 		current_distance += segment_length
 		remaining -= segment_length
+		
+func collect_doorway_markers(node: Node, result: Array[DoorwayMarker]):
+	if node is DoorwayMarker:
+		result.append(node as DoorwayMarker)
+		
+	for child in node.get_children():
+		collect_doorway_markers(child, result)
+		
+func get_doorway_openings(side: String, line: int, start: int, end: int, base_y: float, doorways: Array[DoorwayMarker]) -> Array[Vector2i]:
+	var openings: Array[Vector2i] = []
+	
+	for doorway in doorways:
+		var pos = to_local(doorway.global_position)
+		
+		if absf(pos.y - base_y) > 0.5:
+			continue
+			
+		var distance_to_wall = 0.0
+		var centre = 0.0
+		
+		match side:
+			"N", "S":
+				distance_to_wall = absf(pos.z - line)
+				centre = pos.x
+				
+			"W", "E":
+				distance_to_wall = absf(pos.x - line)
+				centre = pos.z
+				
+		if distance_to_wall > 0.25:
+			continue
+			
+		var opening_start = roundi(centre - 1.0)
+		var opening_end = opening_start + 2
+		
+		if opening_end < start or opening_start > end:
+			continue
+		
+		openings.append(Vector2i(opening_start, opening_end))
+		
+	openings.sort_custom(func(a, b): return a.x < b.x)
+	
+	return openings
+
+func create_door_frame(
+	side: String,
+	line: int,
+	start: int,
+	base_y: float,
+	parent: Node3D
+) -> void:
+	var frame = DOOR_FRAME_2M.instantiate() as Node3D
+	parent.add_child(frame)
+	
+	var edited_scene = get_tree().edited_scene_root
+	if edited_scene:
+		frame.owner = edited_scene
+	
+	var frame_position = Vector3.ZERO
+	var frame_rotation = 0.0
+	
+	match side:
+		"N":
+			frame_position = Vector3(start, base_y, line)
+			frame_rotation = 0.0
+			
+		"S":
+			frame_position = Vector3(start + 2, base_y, line)
+			frame_rotation = PI
+			
+		"W":
+			frame_position = Vector3(line, base_y, start + 2)
+			frame_rotation = PI / 2.0
+			
+		"E":
+			frame_position = Vector3(line, base_y, start)
+			frame_rotation = -PI / 2.0
+			
+	frame.position = frame_position
+	frame.rotation.y = frame_rotation
+	frame.name = "Generated_Door_%s_%d" % [side, start]
