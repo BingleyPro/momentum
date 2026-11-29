@@ -18,7 +18,10 @@ mono_crash.*.json
 # Wakatime
 addons/godot_super-wakatime/
 
-# Materials
+# Assets
 assets/materials
+assets/props
+assets/sounds
+assets/hdris
 
 .DS_Store

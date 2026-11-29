@@ -484,7 +484,7 @@ func update_movement_audio(delta) -> void:
 			footstep_sound.play()
 	
 func format_time(seconds: float) -> String:
-	var minutes = int(seconds) / 60
+	var minutes = int(seconds / 60)
 	return "%d:%05.2f" % [minutes, fmod(seconds, 60.0)]
 
 func _physics_process(delta):

@@ -182,6 +182,10 @@ theme_override_styles/grabber_area_highlight = SubResource("StyleBoxFlat_boad6")
 min_value = 10.0
 value = 10.0
 
+[node name="GraphicsPreset" type="OptionButton" parent="CanvasLayer/PauseMenu/VBoxContainer" unique_id=8200496]
+layout_mode = 2
+theme_override_font_sizes/font_size = 100
+
 [node name="Wind" type="AudioStreamPlayer" parent="." unique_id=1530749899]
 stream = ExtResource("2_rkbax")
 volume_db = -12.0
