@@ -11,10 +11,25 @@ enum ButtonType {Toggle, Timed}
 ## --
 @export_range(0.0, 10.0, 0.5, "or_greater", "suffix:s") var time: float = 2.0
 
+@export_group("Colour")
+@export var idle_color: Color = Color("#ed0000")
+@export var active_color: Color = Color("#109f00")
+
+@export_range(0.0, 1.0, 0.01) var color_blend = 0.0:
+	set(value):
+		color_blend = value
+		if is_instance_valid(surface_material):
+			surface_material.albedo_color = idle_color.lerp(active_color, value)
+
 var is_on = false
 
 @onready var animation_player: AnimationPlayer = $AnimationPlayer
 @onready var timer: Timer = $Timer
+
+@onready var surface_material = $Mesh.get_surface_override_material(0)
+
+func _ready() -> void:
+	surface_material.albedo_color = idle_color.lerp(active_color, color_blend)
 
 func interact() -> void:
 	if is_usable:

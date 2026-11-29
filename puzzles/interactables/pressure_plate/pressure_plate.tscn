@@ -29,14 +29,14 @@ tracks/0/keys = {
 tracks/1/type = "value"
 tracks/1/imported = false
 tracks/1/enabled = true
-tracks/1/path = NodePath("Mesh:surface_material_override/0:albedo_color")
+tracks/1/path = NodePath(".:color_blend")
 tracks/1/interp = 1
 tracks/1/loop_wrap = true
 tracks/1/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 0,
-"values": [Color(0.92941177, 0, 0, 1)]
+"values": [0.0]
 }
 
 [sub_resource type="Animation" id="Animation_nhnwx"]
@@ -57,14 +57,14 @@ tracks/0/keys = {
 tracks/1/type = "value"
 tracks/1/imported = false
 tracks/1/enabled = true
-tracks/1/path = NodePath("Mesh:surface_material_override/0:albedo_color")
+tracks/1/path = NodePath(".:color_blend")
 tracks/1/interp = 1
 tracks/1/loop_wrap = true
 tracks/1/keys = {
 "times": PackedFloat32Array(0, 0.15),
 "transitions": PackedFloat32Array(1, 1),
 "update": 0,
-"values": [Color(0.92941177, 0, 0, 1), Color(0.060202956, 0.64215094, 9.62615e-07, 1)]
+"values": [0.0, 1.0]
 }
 
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_4ivhc"]

@@ -7,7 +7,7 @@ size = Vector3(0.3, 0.2, 0.2)
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_qmbns"]
 resource_local_to_scene = true
-albedo_color = Color(0.92941177, 0, 0, 1)
+albedo_color = Color(0.05882353, 0.6431373, 0, 1)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_dhdjk"]
 size = Vector3(0.3, 0.2, 0.2)
@@ -17,26 +17,26 @@ length = 0.001
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
-tracks/0/path = NodePath("Mesh:surface_material_override/0:albedo_color")
+tracks/0/path = NodePath("Mesh:position")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 0,
-"values": [Color(0.92941177, 0, 0, 1)]
+"values": [Vector3(0, 2, 0.1)]
 }
 tracks/1/type = "value"
 tracks/1/imported = false
 tracks/1/enabled = true
-tracks/1/path = NodePath("Mesh:position")
+tracks/1/path = NodePath(".:color_blend")
 tracks/1/interp = 1
 tracks/1/loop_wrap = true
 tracks/1/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 0,
-"values": [Vector3(0, 2, 0.1)]
+"values": [0.0]
 }
 
 [sub_resource type="Animation" id="Animation_2wnj8"]
@@ -45,26 +45,26 @@ length = 0.15
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
-tracks/0/path = NodePath("Mesh:surface_material_override/0:albedo_color")
+tracks/0/path = NodePath("Mesh:position")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
 "times": PackedFloat32Array(0, 0.15),
 "transitions": PackedFloat32Array(1, 1),
 "update": 0,
-"values": [Color(0.92941177, 0, 0, 1), Color(0.05882353, 0.6431373, 0, 1)]
+"values": [Vector3(0, 2, 0.1), Vector3(0, 2, 0)]
 }
 tracks/1/type = "value"
 tracks/1/imported = false
 tracks/1/enabled = true
-tracks/1/path = NodePath("Mesh:position")
+tracks/1/path = NodePath(".:color_blend")
 tracks/1/interp = 1
 tracks/1/loop_wrap = true
 tracks/1/keys = {
 "times": PackedFloat32Array(0, 0.15),
 "transitions": PackedFloat32Array(1, 1),
 "update": 0,
-"values": [Vector3(0, 2, 0.1), Vector3(0, 2, 0)]
+"values": [0.0, 1.0]
 }
 
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_metsw"]
