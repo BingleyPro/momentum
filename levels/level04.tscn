@@ -789,7 +789,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 50, 0, -2)
 [node name="YellowButton" parent="Geometry/Part 1/TempFloors/temp8" unique_id=1719936494 instance=ExtResource("8_858d1")]
 transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, 50, 0, -0.2)
 type = 1
-time = 6.5
+time = 7.5
 idle_color = Color(0.5019608, 0.3137255, 0, 1)
 active_color = Color(1, 0.81960785, 0.4, 1)
 
@@ -1261,6 +1261,9 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6, 0, -6)
 
 [node name="Finish" parent="Geometry/Part 1/Floor" unique_id=1716444885 instance=ExtResource("10_ho4s2")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 59, 11, 0)
+gold_time = 25.0
+silver_time = 28.0
+bronze_time = 30.0
 
 [node name="Floor2" type="Node3D" parent="Geometry/Part 1" unique_id=1546966667]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 9, 0)
