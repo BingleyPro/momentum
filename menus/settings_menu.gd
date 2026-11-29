@@ -50,9 +50,7 @@ func _input(event: InputEvent) -> void:
 func bind_toggle(button: CheckButton, section: String, key: String, fallback: bool, apply = Callable()) -> void:
 	var enabled = Settings.get_option(section, key, fallback)
 	button.set_pressed_no_signal(enabled)
-	button.text = "On" if enabled else "Off"
 	button.toggled.connect(func(value: bool) -> void:
-		button.text = "On" if value else "Off"
 		Settings.set_option(section, key, value)
 		if apply.is_valid():
 			apply.call())

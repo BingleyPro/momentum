@@ -65,7 +65,6 @@ extends CharacterBody3D
 @export_range(0.0, 20.0, 0.5, "suffix:m/s") var WIND_START_SPEED = 7.0
 
 @export_category("Settings")
-@export var mouse_sensitivity: float = 0.002
 ## Whether this player is active.
 @export var is_active = true
 
@@ -163,13 +162,6 @@ func _ready() -> void:
 		
 	pause_menu.resume_requested.connect(set_paused.bind(false))
 	
-	var settings = ConfigFile.new()
-	settings.load(SETTINGS_FILE)
-	var slider_value = settings.get_value("controls", "sensitivity", 50.0)
-	sensitivity_slider.value = slider_value
-	mouse_sensitivity = slider_value * SENSITIVITY_SCALE
-	sensitivity_slider.value_changed.connect(_on_sensitivity_changed)
-	
 	if not is_active:
 		queue_free()
 		
@@ -198,8 +190,16 @@ func _unhandled_input(event) -> void:
 	if event is InputEventMouseMotion:
 		if Input.mouse_mode == Input.MOUSE_MODE_CAPTURED:
 			# Rotate the player's head for mouse movement
-			rotate_y(-event.screen_relative.x * mouse_sensitivity)
-			head.rotate_x(-event.screen_relative.y * mouse_sensitivity)
+			var sensitivity = float(Settings.get_option("controls", "sensitivity", 50.0))
+			sensitivity *= SENSITIVITY_SCALE
+			
+			var pitch = -1.0
+			
+			if Settings.get_option("controls", "invert_y", false):
+				pitch = 1.0
+			
+			rotate_y(-event.screen_relative.x * sensitivity)
+			head.rotate_x(-event.screen_relative.y * sensitivity * pitch)
 			head.rotation.x = clampf(
 				head.rotation.x,
 				deg_to_rad(-85),
