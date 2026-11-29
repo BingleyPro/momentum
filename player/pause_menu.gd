@@ -9,12 +9,14 @@ func _ready() -> void:
 	settings_menu.closed.connect(_on_settings_closed)
 	
 func _on_settings_pressed() -> void:
-	hide()
-	settings_menu.open()
+	var hide_focus = not $VBoxContainer/Settings.has_focus(true)
 	
-func _on_settings_closed() -> void:
+	hide()
+	settings_menu.open(hide_focus)
+	
+func _on_settings_closed(hide_focus: bool) -> void:
 	show()
-	$VBoxContainer/Settings.grab_focus()
+	$VBoxContainer/Settings.grab_focus(hide_focus)
 
 func _unhandled_input(event) -> void:
 	if visible and event.is_action_pressed("escape"):

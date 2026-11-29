@@ -41,9 +41,11 @@ func _on_reset_pressed():
 	_ready()
 
 func _on_settings_pressed():
+	var hide_focus = not $VBoxContainer/Settings.has_focus(true)
+	
 	$VBoxContainer.hide()
-	%SettingsMenu.open()
+	%SettingsMenu.open(hide_focus)
 
-func _on_settings_closed():
+func _on_settings_closed(hide_focus: bool):
 	$VBoxContainer.show()
-	$VBoxContainer/Settings.grab_focus()
+	$VBoxContainer/Settings.grab_focus(hide_focus)

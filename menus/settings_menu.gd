@@ -1,6 +1,6 @@
 extends Control
 
-signal closed
+signal closed(hide_focus: bool)
 
 @onready var body: VBoxContainer = $Center/Panel/Body
 @onready var tabs: TabContainer = $Center/Panel/Body/Tabs
@@ -28,24 +28,26 @@ func _ready() -> void:
 	bind_toggle(%CameraShake/CheckButton, "controls", "camera_shake", false)
 	bind_toggle(%SlideCamera/CheckButton, "controls", "slide_camera", false)
 	
-	back.pressed.connect(close)
+	back.pressed.connect(func() -> void:
+		close(not back.has_focus(true)))
 	hide()
 	
-func open() -> void:
+func open(hide_focus: bool) -> void:
 	preset.select(Settings.preset)
 	tabs.current_tab = 0
 	show()
 	back.grab_focus()
+	tabs.get_tab_bar().grab_focus(hide_focus)
 	
-func close() -> void:
+func close(hide_focus: bool) -> void:
 	Settings.save_options()
 	hide()
-	closed.emit()
+	closed.emit(hide_focus)
 	
 func _input(event: InputEvent) -> void:
 	if visible and event.is_action_pressed("escape"):
 		get_viewport().set_input_as_handled()
-		close()
+		close(false)
 
 func bind_toggle(button: CheckButton, section: String, key: String, fallback: bool, apply = Callable()) -> void:
 	var enabled = Settings.get_option(section, key, fallback)

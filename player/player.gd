@@ -137,6 +137,10 @@ var pre_move_velocity = Vector3.ZERO
 var checkpoint_location: Transform3D
 
 func _ready() -> void:
+	if not is_active:
+		queue_free()
+		return
+	
 	standing_head_y = head.position.y
 	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 	
@@ -161,12 +165,13 @@ func _ready() -> void:
 		get_tree().change_scene_to_file(MENU_SCENE))
 		
 	pause_menu.resume_requested.connect(set_paused.bind(false))
-	
-	if not is_active:
-		queue_free()
 		
 	if start_at_checkpoint and OS.has_feature("editor"):
 		_start_at_debug_checkpoint.call_deferred()
+		
+func _exit_tree() -> void:
+	if is_active:
+		Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 		
 func set_paused(value):
 	get_tree().paused = value
