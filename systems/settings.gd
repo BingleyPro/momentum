@@ -11,6 +11,8 @@ func _ready() -> void:
 	options.load(FILE_PATH)
 	preset = clampi(int(options.get_value("graphics", "preset", 1)), 0, 2)
 	apply()
+	apply_audio()
+	apply_display()
 	
 func get_option(section: String, key: String, fallback: Variant) -> Variant:
 	return options.get_value(section, key, fallback)
@@ -22,6 +24,11 @@ func save_options() -> void:
 	var error = options.save(FILE_PATH)
 	if error != OK:
 		push_warning("Could not save settings: %s" % error_string(error))
+		
+func set_preset(index: int) -> void:
+	preset = clampi(index, 0, 2)
+	set_option("graphics", "preset", preset)
+	apply()
 		
 func apply() -> void:
 	var viewport = get_tree().root

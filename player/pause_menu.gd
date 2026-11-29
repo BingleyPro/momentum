@@ -17,6 +17,6 @@ func _on_settings_closed() -> void:
 	$VBoxContainer/Settings.grab_focus()
 
 func _unhandled_input(event) -> void:
-	if event.is_action_pressed("escape"):
+	if visible and event.is_action_pressed("escape"):
 		get_viewport().set_input_as_handled()
 		resume_requested.emit()

@@ -69,6 +69,7 @@ theme_override_font_sizes/font_size = 64
 text = "Reset Scores"
 
 [node name="SettingsMenu" parent="." unique_id=1612573885 instance=ExtResource("2_ij7vn")]
+unique_name_in_owner = true
 visible = false
 layout_mode = 1
 

@@ -132,8 +132,6 @@ var pre_move_velocity = Vector3.ZERO
 @onready var canvas: CanvasLayer = $CanvasLayer
 @onready var pause_menu = $CanvasLayer/PauseMenu
 
-@onready var sensitivity_slider = %Sensitivity
-
 @onready var footstep_sound = $Footstep
 @onready var wind_sound = $Wind
 
@@ -177,13 +175,6 @@ func _ready() -> void:
 		
 	if start_at_checkpoint and OS.has_feature("editor"):
 		_start_at_debug_checkpoint.call_deferred()
-		
-func _on_sensitivity_changed(value):
-	mouse_sensitivity = value * SENSITIVITY_SCALE
-	var settings = ConfigFile.new()
-	settings.load(SETTINGS_FILE)
-	settings.set_value("controls", "sensitivity", value)
-	settings.save(SETTINGS_FILE)
 		
 func set_paused(value):
 	get_tree().paused = value
@@ -391,12 +382,21 @@ func update_hud(delta) -> void:
 	
 	# Increase FOV
 	var t = clampf(inverse_lerp(SPRINT_SPEED, FOV_MAX_SPEED, speed), 0.0, 1.0)
-	camera.fov = lerpf(camera.fov, base_fov + FOV_BOOST * t, 1.0 - exp(-8.0 * delta))
+	if Settings.get_option("controls", "speed_fov", true):
+		camera.fov = lerpf(camera.fov, base_fov + FOV_BOOST * t, 1.0 - exp(-8.0 * delta))
+	else:
+		camera.fov = lerpf(camera.fov, base_fov, 1.0 - exp(-8.0 * delta))
 	
 	# Shake
 	shake = maxf(shake - delta * 2.0, 0.0)
-	camera.h_offset = randf_range(-1, 1) * shake * shake * 0.15
-	camera.v_offset = randf_range(-1, 1) * shake * shake * 0.15
+	
+	if Settings.get_option("controls", "camera_shake", true):
+		shake = shake * shake * 0.15
+	else:
+		shake = 0
+	
+	camera.h_offset = randf_range(-1, 1) * shake
+	camera.v_offset = randf_range(-1, 1) * shake
 	
 	# Wind sound (fades out during finish)
 	var wind = clampf(inverse_lerp(WIND_START_SPEED, FOV_MAX_SPEED, speed), 0.0, 1.0)
@@ -633,7 +633,7 @@ func _physics_process(delta):
 	# Lower camera if sliding
 	var target_head_y = standing_head_y
 	
-	if sliding:
+	if sliding and Settings.get_option("controls", "slide_camera", true):
 		target_head_y -= SLIDE_CAMERA_DROP
 		
 	head.position.y = move_toward(

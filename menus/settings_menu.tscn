@@ -2,6 +2,16 @@
 
 [ext_resource type="Script" uid="uid://sr4gleifa8d1" path="res://menus/settings_menu.gd" id="1_83qjl"]
 
+[sub_resource type="Theme" id="Theme_83qjl"]
+default_font_size = 48
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_v0bl3"]
+content_margin_left = 48.0
+content_margin_top = 48.0
+content_margin_right = 48.0
+content_margin_bottom = 48.0
+bg_color = Color(0.0702252, 0.069622986, 0.08029244, 1)
+
 [node name="SettingsMenu" type="Control" unique_id=1612573885]
 process_mode = 3
 layout_mode = 3
@@ -10,6 +20,7 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+theme = SubResource("Theme_83qjl")
 script = ExtResource("1_83qjl")
 
 [node name="Backdrop" type="ColorRect" parent="." unique_id=1112900149]
@@ -32,6 +43,7 @@ grow_vertical = 2
 [node name="Panel" type="PanelContainer" parent="Center" unique_id=1101410640]
 custom_minimum_size = Vector2(1800, 1250)
 layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_v0bl3")
 
 [node name="Body" type="VBoxContainer" parent="Center/Panel" unique_id=2047022707]
 layout_mode = 2
@@ -39,14 +51,15 @@ layout_mode = 2
 [node name="Title" type="Label" parent="Center/Panel/Body" unique_id=804689611]
 layout_mode = 2
 theme_override_font_sizes/font_size = 96
+text = "Settings"
+horizontal_alignment = 1
 
 [node name="Tabs" type="TabContainer" parent="Center/Panel/Body" unique_id=2087181672]
 layout_mode = 2
 size_flags_vertical = 3
-current_tab = 2
+current_tab = 0
 
 [node name="Display" type="VBoxContainer" parent="Center/Panel/Body/Tabs" unique_id=1209006881]
-visible = false
 layout_mode = 2
 metadata/_tab_index = 0
 
@@ -158,6 +171,7 @@ text = "Ambience volume"
 layout_mode = 2
 
 [node name="Controls" type="VBoxContainer" parent="Center/Panel/Body/Tabs" unique_id=661655494]
+visible = false
 layout_mode = 2
 metadata/_tab_index = 2
 
@@ -227,4 +241,6 @@ layout_mode = 2
 layout_mode = 2
 
 [node name="Back" type="Button" parent="Center/Panel/Body/Footer" unique_id=896133720]
+custom_minimum_size = Vector2(390, 110)
 layout_mode = 2
+text = "< Back"
