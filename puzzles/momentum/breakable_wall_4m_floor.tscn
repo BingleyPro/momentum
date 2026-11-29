@@ -9,9 +9,9 @@ size = Vector3(4, 1.4, 4)
 [sub_resource type="BoxMesh" id="BoxMesh_tb07l"]
 size = Vector3(4, 0.2, 4)
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ac2b6"]
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_lug4l"]
 transparency = 1
-albedo_color = Color(1, 1, 1, 0.29803923)
+albedo_color = Color(1, 1, 1, 0.3)
 metallic = 0.25
 metallic_specular = 1.0
 roughness = 0.0
@@ -34,7 +34,7 @@ shape = SubResource("BoxShape3D_tb07l")
 [node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1302427689]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 0.1, -2)
 mesh = SubResource("BoxMesh_tb07l")
-surface_material_override/0 = SubResource("StandardMaterial3D_ac2b6")
+surface_material_override/0 = SubResource("StandardMaterial3D_lug4l")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=584967769]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 0.1, -2)
@@ -42,10 +42,11 @@ shape = SubResource("BoxShape3D_ac2b6")
 
 [node name="Label3D" type="Label3D" parent="." unique_id=97193038]
 transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 2, 0.1, -2)
-text = "00 m/s"
+text = "10 m/s"
 font_size = 90
 
 [node name="AudioStreamPlayer3D" type="AudioStreamPlayer3D" parent="." unique_id=36759011]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, 1.5, -1)
 stream = ExtResource("2_i41bs")
 volume_db = 7.0
+bus = &"Effects"

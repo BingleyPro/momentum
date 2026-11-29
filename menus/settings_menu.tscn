@@ -1,0 +1,230 @@
+[gd_scene format=3 uid="uid://dqyghshie7cmi"]
+
+[ext_resource type="Script" uid="uid://sr4gleifa8d1" path="res://menus/settings_menu.gd" id="1_83qjl"]
+
+[node name="SettingsMenu" type="Control" unique_id=1612573885]
+process_mode = 3
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_83qjl")
+
+[node name="Backdrop" type="ColorRect" parent="." unique_id=1112900149]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0.03876, 0.85)
+
+[node name="Center" type="CenterContainer" parent="." unique_id=237199112]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Panel" type="PanelContainer" parent="Center" unique_id=1101410640]
+custom_minimum_size = Vector2(1800, 1250)
+layout_mode = 2
+
+[node name="Body" type="VBoxContainer" parent="Center/Panel" unique_id=2047022707]
+layout_mode = 2
+
+[node name="Title" type="Label" parent="Center/Panel/Body" unique_id=804689611]
+layout_mode = 2
+theme_override_font_sizes/font_size = 96
+
+[node name="Tabs" type="TabContainer" parent="Center/Panel/Body" unique_id=2087181672]
+layout_mode = 2
+size_flags_vertical = 3
+current_tab = 2
+
+[node name="Display" type="VBoxContainer" parent="Center/Panel/Body/Tabs" unique_id=1209006881]
+visible = false
+layout_mode = 2
+metadata/_tab_index = 0
+
+[node name="GraphicsPreset" type="HBoxContainer" parent="Center/Panel/Body/Tabs/Display" unique_id=98936373]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="Label" type="Label" parent="Center/Panel/Body/Tabs/Display/GraphicsPreset" unique_id=444513754]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Graphics setting"
+
+[node name="OptionButton" type="OptionButton" parent="Center/Panel/Body/Tabs/Display/GraphicsPreset" unique_id=316104610]
+layout_mode = 2
+item_count = 3
+popup/item_0/text = "Performance"
+popup/item_0/id = 0
+popup/item_1/text = "Balanced"
+popup/item_1/id = 1
+popup/item_2/text = "Quality"
+popup/item_2/id = 2
+
+[node name="Fullscreen" type="HBoxContainer" parent="Center/Panel/Body/Tabs/Display" unique_id=657011762]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="Label" type="Label" parent="Center/Panel/Body/Tabs/Display/Fullscreen" unique_id=1380067040]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Fullscreen"
+
+[node name="CheckButton" type="CheckButton" parent="Center/Panel/Body/Tabs/Display/Fullscreen" unique_id=37189995]
+layout_mode = 2
+
+[node name="VSync" type="HBoxContainer" parent="Center/Panel/Body/Tabs/Display" unique_id=2011523479]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="Label" type="Label" parent="Center/Panel/Body/Tabs/Display/VSync" unique_id=1131833809]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "VSync"
+
+[node name="CheckButton" type="CheckButton" parent="Center/Panel/Body/Tabs/Display/VSync" unique_id=1901782926]
+layout_mode = 2
+
+[node name="FrameLimit" type="HBoxContainer" parent="Center/Panel/Body/Tabs/Display" unique_id=858848171]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="Label" type="Label" parent="Center/Panel/Body/Tabs/Display/FrameLimit" unique_id=1599176538]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Frame limit"
+
+[node name="OptionButton" type="OptionButton" parent="Center/Panel/Body/Tabs/Display/FrameLimit" unique_id=864369439]
+layout_mode = 2
+item_count = 5
+popup/item_0/text = "Unlimited"
+popup/item_0/id = 0
+popup/item_1/text = "30fps"
+popup/item_1/id = 1
+popup/item_2/text = "60fps"
+popup/item_2/id = 2
+popup/item_3/text = "120fps"
+popup/item_3/id = 3
+popup/item_4/text = "240fps"
+popup/item_4/id = 4
+
+[node name="Audio" type="VBoxContainer" parent="Center/Panel/Body/Tabs" unique_id=610272568]
+visible = false
+layout_mode = 2
+metadata/_tab_index = 1
+
+[node name="MasterVolume" type="HBoxContainer" parent="Center/Panel/Body/Tabs/Audio" unique_id=956154116]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="Label" type="Label" parent="Center/Panel/Body/Tabs/Audio/MasterVolume" unique_id=401849142]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Master volume"
+
+[node name="HSlider" type="HSlider" parent="Center/Panel/Body/Tabs/Audio/MasterVolume" unique_id=1942780497]
+layout_mode = 2
+
+[node name="EffectsVolume" type="HBoxContainer" parent="Center/Panel/Body/Tabs/Audio" unique_id=1639262782]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="Label" type="Label" parent="Center/Panel/Body/Tabs/Audio/EffectsVolume" unique_id=1030305038]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Effects volume"
+
+[node name="HSlider" type="HSlider" parent="Center/Panel/Body/Tabs/Audio/EffectsVolume" unique_id=1954674318]
+layout_mode = 2
+
+[node name="AmbienceVolume" type="HBoxContainer" parent="Center/Panel/Body/Tabs/Audio" unique_id=1620377351]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="Label" type="Label" parent="Center/Panel/Body/Tabs/Audio/AmbienceVolume" unique_id=209862811]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Ambience volume"
+
+[node name="HSlider" type="HSlider" parent="Center/Panel/Body/Tabs/Audio/AmbienceVolume" unique_id=1550432975]
+layout_mode = 2
+
+[node name="Controls" type="VBoxContainer" parent="Center/Panel/Body/Tabs" unique_id=661655494]
+layout_mode = 2
+metadata/_tab_index = 2
+
+[node name="MouseSensitivity" type="HBoxContainer" parent="Center/Panel/Body/Tabs/Controls" unique_id=2118344021]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="Label" type="Label" parent="Center/Panel/Body/Tabs/Controls/MouseSensitivity" unique_id=1099806539]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Mouse sensitivity"
+
+[node name="HSlider" type="HSlider" parent="Center/Panel/Body/Tabs/Controls/MouseSensitivity" unique_id=160482817]
+layout_mode = 2
+min_value = 10.0
+value = 10.0
+
+[node name="InvertY" type="HBoxContainer" parent="Center/Panel/Body/Tabs/Controls" unique_id=1054990490]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="Label" type="Label" parent="Center/Panel/Body/Tabs/Controls/InvertY" unique_id=847366035]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Invert Y"
+
+[node name="CheckButton" type="CheckButton" parent="Center/Panel/Body/Tabs/Controls/InvertY" unique_id=1002778666]
+layout_mode = 2
+
+[node name="SpeedFOV" type="HBoxContainer" parent="Center/Panel/Body/Tabs/Controls" unique_id=801592502]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="Label" type="Label" parent="Center/Panel/Body/Tabs/Controls/SpeedFOV" unique_id=937651108]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Speed FOV effect"
+
+[node name="CheckButton" type="CheckButton" parent="Center/Panel/Body/Tabs/Controls/SpeedFOV" unique_id=284304511]
+layout_mode = 2
+
+[node name="CameraShake" type="HBoxContainer" parent="Center/Panel/Body/Tabs/Controls" unique_id=1605171165]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="Label" type="Label" parent="Center/Panel/Body/Tabs/Controls/CameraShake" unique_id=51857587]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Camera shake"
+
+[node name="CheckButton" type="CheckButton" parent="Center/Panel/Body/Tabs/Controls/CameraShake" unique_id=172344032]
+layout_mode = 2
+
+[node name="SlideCamera" type="HBoxContainer" parent="Center/Panel/Body/Tabs/Controls" unique_id=2112762720]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="Label" type="Label" parent="Center/Panel/Body/Tabs/Controls/SlideCamera" unique_id=1256878881]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Lower camera while sliding"
+
+[node name="CheckButton" type="CheckButton" parent="Center/Panel/Body/Tabs/Controls/SlideCamera" unique_id=766095718]
+layout_mode = 2
+
+[node name="Footer" type="HBoxContainer" parent="Center/Panel/Body" unique_id=844124272]
+layout_mode = 2
+
+[node name="Back" type="Button" parent="Center/Panel/Body/Footer" unique_id=896133720]
+layout_mode = 2

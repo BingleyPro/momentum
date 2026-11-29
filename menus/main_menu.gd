@@ -1,9 +1,10 @@
 extends Control
 
-@onready var level_1 = $VBoxContainer/Level1
-@onready var level_2 = $VBoxContainer/Level2
-@onready var level_3 = $VBoxContainer/Level3
-@onready var level_4 = $VBoxContainer/Level4
+@onready var level_1 = %Level1
+@onready var level_2 = %Level2
+@onready var level_3 = %Level3
+@onready var level_4 = %Level4
+@onready var settings_button = %Settings
 
 func _ready() -> void:
 	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
@@ -38,3 +39,11 @@ func _on_level_4_pressed():
 func _on_reset_pressed():
 	DirAccess.remove_absolute("user://best_times.cfg")
 	_ready()
+
+func _on_settings_pressed():
+	$VBoxContainer.hide()
+	%SettingsMenu.open()
+
+func _on_settings_closed():
+	$VBoxContainer.show()
+	$VBoxContainer/Settings.grab_focus()

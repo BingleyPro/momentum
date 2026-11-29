@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://ygilghvo6snn"]
 
 [ext_resource type="Script" uid="uid://c75n3i2qgrfeo" path="res://menus/main_menu.gd" id="1_8gy84"]
+[ext_resource type="PackedScene" uid="uid://dqyghshie7cmi" path="res://menus/settings_menu.tscn" id="2_ij7vn"]
 
 [node name="MainMenu" type="Control" unique_id=2052937118]
 layout_mode = 3
@@ -32,32 +33,49 @@ theme_override_font_sizes/font_size = 325
 text = "Momentum"
 
 [node name="Level1" type="Button" parent="VBoxContainer" unique_id=299969522]
+unique_name_in_owner = true
 layout_mode = 2
 theme_override_font_sizes/font_size = 112
 text = "Level 1"
 
 [node name="Level2" type="Button" parent="VBoxContainer" unique_id=701095881]
+unique_name_in_owner = true
 layout_mode = 2
 theme_override_font_sizes/font_size = 112
 text = "Level 2"
 
 [node name="Level3" type="Button" parent="VBoxContainer" unique_id=783077396]
+unique_name_in_owner = true
 layout_mode = 2
 theme_override_font_sizes/font_size = 112
 text = "Level 3"
 
 [node name="Level4" type="Button" parent="VBoxContainer" unique_id=291300827]
+unique_name_in_owner = true
 layout_mode = 2
 theme_override_font_sizes/font_size = 112
 text = "Level 4"
 
+[node name="Settings" type="Button" parent="VBoxContainer" unique_id=630088400]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 112
+text = "Settings"
+
 [node name="Reset" type="Button" parent="VBoxContainer" unique_id=1560394385]
+unique_name_in_owner = true
 layout_mode = 2
 theme_override_font_sizes/font_size = 64
 text = "Reset Scores"
 
+[node name="SettingsMenu" parent="." unique_id=1612573885 instance=ExtResource("2_ij7vn")]
+visible = false
+layout_mode = 1
+
 [connection signal="pressed" from="VBoxContainer/Level1" to="." method="_on_level_1_pressed"]
 [connection signal="pressed" from="VBoxContainer/Level2" to="." method="_on_level_2_pressed"]
 [connection signal="pressed" from="VBoxContainer/Level3" to="." method="_on_level_3_pressed"]
-[connection signal="pressed" from="VBoxContainer/Level4" to="." method="_on_level_3_pressed"]
+[connection signal="pressed" from="VBoxContainer/Level4" to="." method="_on_level_4_pressed"]
+[connection signal="pressed" from="VBoxContainer/Settings" to="." method="_on_settings_pressed"]
 [connection signal="pressed" from="VBoxContainer/Reset" to="." method="_on_reset_pressed"]
+[connection signal="closed" from="SettingsMenu" to="." method="_on_settings_closed"]

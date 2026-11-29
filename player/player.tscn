@@ -4,6 +4,7 @@
 [ext_resource type="Script" uid="uid://cf6o5kqrb5ql0" path="res://player/pause_menu.gd" id="2_qjkh3"]
 [ext_resource type="AudioStream" uid="uid://dbf5u1ajy87eu" path="res://assets/sounds/207373__klankbeeld__wind-trees-130914_02.wav" id="2_rkbax"]
 [ext_resource type="AudioStream" uid="uid://dkdw0uxlbbbt4" path="res://assets/sounds/421133__giocosound__footstep_metal_2.wav" id="2_yw30f"]
+[ext_resource type="PackedScene" uid="uid://dqyghshie7cmi" path="res://menus/settings_menu.tscn" id="3_g6k8r"]
 [ext_resource type="AudioStream" uid="uid://r3mk4iqvjodp" path="res://assets/sounds/384635__morganpurkis__concrete-footstep-1.wav" id="3_yw30f"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_tb07l"]
@@ -161,6 +162,11 @@ layout_mode = 2
 theme_override_font_sizes/font_size = 192
 text = "Menu"
 
+[node name="Settings" type="Button" parent="CanvasLayer/PauseMenu/VBoxContainer" unique_id=1336223352]
+layout_mode = 2
+theme_override_font_sizes/font_size = 192
+text = "Settings"
+
 [node name="VBoxContainer" type="VBoxContainer" parent="CanvasLayer/PauseMenu/VBoxContainer" unique_id=1773291318]
 layout_mode = 2
 
@@ -182,14 +188,16 @@ theme_override_styles/grabber_area_highlight = SubResource("StyleBoxFlat_boad6")
 min_value = 10.0
 value = 10.0
 
-[node name="GraphicsPreset" type="OptionButton" parent="CanvasLayer/PauseMenu/VBoxContainer" unique_id=8200496]
-layout_mode = 2
-theme_override_font_sizes/font_size = 100
+[node name="SettingsMenu" parent="CanvasLayer" unique_id=1612573885 instance=ExtResource("3_g6k8r")]
+unique_name_in_owner = true
+visible = false
 
 [node name="Wind" type="AudioStreamPlayer" parent="." unique_id=1530749899]
 stream = ExtResource("2_rkbax")
 volume_db = -12.0
+bus = &"Ambience"
 
 [node name="Footstep" type="AudioStreamPlayer" parent="." unique_id=1102023038]
 stream = SubResource("AudioStreamRandomizer_5yd65")
 volume_db = -3.0
+bus = &"Effects"

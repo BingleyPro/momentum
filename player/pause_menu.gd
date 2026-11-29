@@ -2,14 +2,19 @@ extends PanelContainer
 
 signal resume_requested
 
+@onready var settings_menu = %SettingsMenu
+
 func _ready() -> void:
-	var picker: OptionButton = $VBoxContainer/GraphicsPreset
+	$VBoxContainer/Settings.pressed.connect(_on_settings_pressed)
+	settings_menu.closed.connect(_on_settings_closed)
 	
-	picker.add_item("Graphics: Performance")
-	picker.add_item("Graphics: Balanced")
-	picker.add_item("Graphics: Quality")
-	picker.select(Settings.preset)
-	picker.item_selected.connect(Settings.set_preset)
+func _on_settings_pressed() -> void:
+	hide()
+	settings_menu.open()
+	
+func _on_settings_closed() -> void:
+	show()
+	$VBoxContainer/Settings.grab_focus()
 
 func _unhandled_input(event) -> void:
 	if event.is_action_pressed("escape"):
