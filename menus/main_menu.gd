@@ -4,6 +4,7 @@ extends Control
 @onready var level_2 = %Level2
 @onready var level_3 = %Level3
 @onready var level_4 = %Level4
+@onready var level_5 = %Level5
 @onready var settings_button = %Settings
 
 func _ready() -> void:
@@ -15,6 +16,7 @@ func _ready() -> void:
 	label_button(level_2, "Level 2", "res://levels/level02.tscn", file)
 	label_button(level_3, "Level 3", "res://levels/level03.tscn", file)
 	label_button(level_4, "Level 4", "res://levels/level04.tscn", file)
+	label_button(level_5, "Level 5", "res://levels/level05.tscn", file)
 	
 func label_button(button: Button, title, path, file):
 	var best = file.get_value("times", path, INF)
@@ -35,6 +37,9 @@ func _on_level_3_pressed():
 	
 func _on_level_4_pressed():
 	get_tree().change_scene_to_file("res://levels/level04.tscn")
+	
+func _on_level_5_pressed():
+	get_tree().change_scene_to_file("res://levels/level05.tscn")
 
 func _on_reset_pressed():
 	DirAccess.remove_absolute("user://best_times.cfg")
