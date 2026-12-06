@@ -30,6 +30,7 @@ func begin(level_path: String, start_position: Vector3) -> void:
 		replay_times = saved_times
 		replay_positions = saved_positions
 		replay_duration = replay_times[-1]
+		print("Ghost loaded: ", replay_times.size(), " samples, ", replay_duration, " s")
 		
 func tick(time: float, player_position: Vector3) -> void:
 	if times.is_empty():
@@ -48,6 +49,7 @@ func tick(time: float, player_position: Vector3) -> void:
 		
 	var next = replay_index + 1
 	var weight = inverse_lerp(replay_times[replay_index], replay_times[next], time)
+	global_position = replay_positions[replay_index].lerp(replay_positions[next], weight)
 	
 	visible = global_position.distance_squared_to(player_position) > 2.25
 	
@@ -63,3 +65,5 @@ func finish(time: float, player_position: Vector3) -> void:
 	var file = ConfigFile.new()
 	file.set_value("run", "times", times)
 	file.set_value("run", "positions", positions)
+	if file.save(save_path) != OK:
+		push_warning("Could not save the run as a ghost.")
