@@ -11,6 +11,7 @@
 [ext_resource type="PackedScene" uid="uid://bbqyh1g0y2o23" path="res://puzzles/mechanisms/door/door.tscn" id="5_jdr1m"]
 [ext_resource type="Texture2D" uid="uid://b1qqoiq2j0o8a" path="res://assets/hdris/citrus_orchard_puresky_4k.hdr" id="6_6r1wt"]
 [ext_resource type="PackedScene" uid="uid://tsspptg7w1ba" path="res://building/wall_1m.tscn" id="6_858d1"]
+[ext_resource type="Material" uid="uid://dpq7himjv44fp" path="res://assets/materials/floor_concrete.tres" id="6_lpcka"]
 [ext_resource type="PackedScene" uid="uid://dtmx8kt1e2gai" path="res://building/ramp.tscn" id="6_r78xb"]
 [ext_resource type="PackedScene" uid="uid://jldhvsti4iwv" path="res://puzzles/moveable/box/box.tscn" id="7_r78xb"]
 [ext_resource type="PackedScene" uid="uid://cm1xd6slfw28i" path="res://puzzles/interactables/button/button.tscn" id="8_858d1"]
@@ -19,6 +20,9 @@
 [ext_resource type="PackedScene" uid="uid://djwmvgp6tfju6" path="res://systems/kill_zone.tscn" id="15_1gfio"]
 [ext_resource type="Texture2D" uid="uid://dyvjehnpwfkgf" path="res://assets/decals/Concrete_Damage_sfcmkbg_Decal.png" id="17_ma3h5"]
 [ext_resource type="Texture2D" uid="uid://cj0sfbxehiqnq" path="res://assets/decals/Oil_Stain_sdfplbi_Decal.png" id="18_kwtec"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_tb07l"]
+size = Vector3(8, 3, 0.2)
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_k5rdb"]
 resource_local_to_scene = true
@@ -142,13 +146,35 @@ material_override = ExtResource("2_kwtec")
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 38, 0, 14)
 
 [node name="MeshInstance3D" parent="Geometry/Part 1/WallGenerator/GeneratedWalls/Generated_S_30_8m2" index="0" unique_id=321442870]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, 1.5, -0.099)
 material_override = ExtResource("2_kwtec")
+
+[node name="MeshInstance3D2" type="MeshInstance3D" parent="Geometry/Part 1/WallGenerator/GeneratedWalls/Generated_S_30_8m2" unique_id=185061691]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4, 1.5, -0.09900093)
+material_override = ExtResource("2_kwtec")
+mesh = SubResource("BoxMesh_tb07l")
+
+[node name="MeshInstance3D3" type="MeshInstance3D" parent="Geometry/Part 1/WallGenerator/GeneratedWalls/Generated_S_30_8m2" unique_id=218605112]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12, 1.5, -0.09900284)
+material_override = ExtResource("2_kwtec")
+mesh = SubResource("BoxMesh_tb07l")
 
 [node name="Generated_S_30_8m3" parent="Geometry/Part 1/WallGenerator/GeneratedWalls" unique_id=1798060672 instance=ExtResource("3_h8pr2")]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 38, 3, 14)
 
 [node name="MeshInstance3D" parent="Geometry/Part 1/WallGenerator/GeneratedWalls/Generated_S_30_8m3" index="0" unique_id=321442870]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, 1.5, -0.099)
 material_override = ExtResource("2_kwtec")
+
+[node name="MeshInstance3D2" type="MeshInstance3D" parent="Geometry/Part 1/WallGenerator/GeneratedWalls/Generated_S_30_8m3" unique_id=1783621501]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4, 1.5, -0.09900093)
+material_override = ExtResource("2_kwtec")
+mesh = SubResource("BoxMesh_tb07l")
+
+[node name="MeshInstance3D3" type="MeshInstance3D" parent="Geometry/Part 1/WallGenerator/GeneratedWalls/Generated_S_30_8m3" unique_id=2142512007]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12, 1.5, -0.09900284)
+material_override = ExtResource("2_kwtec")
+mesh = SubResource("BoxMesh_tb07l")
 
 [node name="Generated_S_38_8m" parent="Geometry/Part 1/WallGenerator/GeneratedWalls" unique_id=787285851 instance=ExtResource("3_h8pr2")]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 46, 0, 18)
@@ -328,6 +354,7 @@ material_override = ExtResource("2_kwtec")
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 22, 0, 18)
 
 [node name="MeshInstance3D" parent="Geometry/Part 1/WallGenerator/GeneratedWalls3/Generated_W_14_4m" index="0" unique_id=321442870]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 1.5, -0.10000038)
 material_override = ExtResource("2_kwtec")
 
 [node name="Generated_E_-18_8m" parent="Geometry/Part 1/WallGenerator/GeneratedWalls3" unique_id=1812990540 instance=ExtResource("3_h8pr2")]
@@ -364,6 +391,7 @@ material_override = ExtResource("2_kwtec")
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 30, 0, 18)
 
 [node name="MeshInstance3D" parent="Geometry/Part 1/WallGenerator/GeneratedWalls3/Generated_S_22_8m" index="0" unique_id=321442870]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, 1.5, -0.10000038)
 material_override = ExtResource("2_kwtec")
 
 [node name="Generated_S_30_8m" parent="Geometry/Part 1/WallGenerator/GeneratedWalls3" unique_id=2119089609 instance=ExtResource("3_h8pr2")]
@@ -2002,6 +2030,12 @@ ramp_length = 20.0
 ramp_width = 4.0
 ramp_height = 12.0
 
+[node name="CSGPolygon3D" parent="Ramp" index="0" unique_id=1816987005]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 2)
+polygon = PackedVector2Array(0, 0, 20, 0, 20, 12)
+depth = 4.0
+material = ExtResource("6_lpcka")
+
 [node name="SpotLight3D" type="SpotLight3D" parent="." unique_id=202093686]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 39, 14, 0)
 light_color = Color(0, 1, 0, 1)
@@ -2286,3 +2320,4 @@ cull_mask = 2
 [editable path="Geometry/Part 1/Walls/Generated_N_14_8m"]
 [editable path="Geometry/Part 1/Walls/Generated_S_6_8m"]
 [editable path="Geometry/Part 1/Walls/Generated_S_14_8m"]
+[editable path="Ramp"]
