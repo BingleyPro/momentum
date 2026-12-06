@@ -6,9 +6,13 @@ var save_path: String
 var times = PackedFloat64Array()
 var positions = PackedVector3Array()
 var yaws = PackedFloat32Array()
+var splits = {}
+
 var replay_times = PackedFloat64Array()
 var replay_positions = PackedVector3Array()
 var replay_yaws = PackedFloat32Array()
+var replay_splits = {}
+
 var replay_duration = INF
 var replay_index = 0
 
@@ -41,6 +45,7 @@ func begin(level_path: String, start_position: Vector3, yaw: float) -> void:
 		replay_positions = saved_positions
 		replay_duration = replay_times[-1]
 		replay_yaws = file.get_value("run", "yaws", PackedFloat32Array())
+		replay_splits = file.get_value("run", "splits", {})
 		
 func tick(time: float, player_position: Vector3, yaw: float) -> void:
 	if times.is_empty():
@@ -89,5 +94,13 @@ func finish(time: float, player_position: Vector3, yaw: float) -> void:
 	file.set_value("run", "times", times)
 	file.set_value("run", "positions", positions)
 	file.set_value("run", "yaws", yaws)
+	file.set_value("run", "splits", splits)
 	if file.save(save_path) != OK:
 		push_warning("Could not save the run as a ghost.")
+		
+func record_split(id: String, time: float):
+	if splits.has(id):
+		return null
+		
+	splits[id] = time
+	return replay_splits.get(id, null)

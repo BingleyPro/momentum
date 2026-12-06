@@ -20,6 +20,7 @@
 [ext_resource type="PackedScene" uid="uid://djwmvgp6tfju6" path="res://systems/kill_zone.tscn" id="15_1gfio"]
 [ext_resource type="Texture2D" uid="uid://dyvjehnpwfkgf" path="res://assets/decals/Concrete_Damage_sfcmkbg_Decal.png" id="17_ma3h5"]
 [ext_resource type="Texture2D" uid="uid://cj0sfbxehiqnq" path="res://assets/decals/Oil_Stain_sdfplbi_Decal.png" id="18_kwtec"]
+[ext_resource type="PackedScene" uid="uid://bnleh243vjb8k" path="res://systems/split/run_split.tscn" id="21_mkt5n"]
 
 [sub_resource type="BoxMesh" id="BoxMesh_tb07l"]
 size = Vector3(8, 3, 0.2)
@@ -2123,6 +2124,10 @@ size = Vector3(4, 4, 4)
 texture_albedo = ExtResource("18_kwtec")
 albedo_mix = 0.5
 cull_mask = 2
+
+[node name="RunSplit" parent="." unique_id=729411815 instance=ExtResource("21_mkt5n")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 32, 2, 16)
+split_id = "yellow_door"
 
 [editable path="Geometry/Part 1/WallGenerator/GeneratedWalls/Generated_W_-18_8m"]
 [editable path="Geometry/Part 1/WallGenerator/GeneratedWalls/Generated_W_-10_8m"]

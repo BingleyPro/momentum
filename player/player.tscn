@@ -146,6 +146,14 @@ text = "Main Menu"
 unique_name_in_owner = true
 visible = false
 
+[node name="SplitLabel" type="Label" parent="CanvasLayer" unique_id=2063356206]
+visible = false
+offset_left = 48.0
+offset_top = 210.0
+offset_right = 88.0
+offset_bottom = 233.0
+theme_override_font_sizes/font_size = 48
+
 [node name="Wind" type="AudioStreamPlayer" parent="." unique_id=1530749899]
 stream = ExtResource("2_rkbax")
 volume_db = -12.0

@@ -1,0 +1,27 @@
+[gd_scene format=3 uid="uid://bnleh243vjb8k"]
+
+[ext_resource type="Script" uid="uid://bbab0rxurraiu" path="res://systems/split/run_split.gd" id="1_72jbq"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_tb07l"]
+size = Vector3(3, 3, 0.6)
+
+[sub_resource type="BoxMesh" id="BoxMesh_72jbq"]
+size = Vector3(3, 3, 0.6)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_c1471"]
+transparency = 1
+shading_mode = 0
+albedo_color = Color(1, 0.7838392, 0.565937, 0.1254902)
+
+[node name="RunSplit" type="Area3D" unique_id=729411815]
+collision_layer = 0
+script = ExtResource("1_72jbq")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1068554510]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 0, 1.5, 0)
+shape = SubResource("BoxShape3D_tb07l")
+
+[node name="PreviewMesh" type="MeshInstance3D" parent="." unique_id=1919644581]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 0, 1.5, 0)
+mesh = SubResource("BoxMesh_72jbq")
+surface_material_override/0 = SubResource("StandardMaterial3D_c1471")

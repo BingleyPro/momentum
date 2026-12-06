@@ -118,6 +118,7 @@ var air_fall_speed = 0.0
 var base_fov: float
 var hud_label: Label
 var complete_label: Label
+var split_display_left = 0.0
 
 var pre_move_velocity = Vector3.ZERO
 
@@ -131,6 +132,7 @@ var pre_move_velocity = Vector3.ZERO
 @onready var action_label: Label = $CanvasLayer/PromptPanel/HBoxContainer/ActionLabel
 @onready var canvas: CanvasLayer = $CanvasLayer
 @onready var pause_menu = $CanvasLayer/PauseMenu
+@onready var split_label: Label = $CanvasLayer/SplitLabel
 
 @onready var footstep_sound = $Footstep
 @onready var wind_sound = $Wind
@@ -306,6 +308,20 @@ func activate_checkpoint(spawn: Transform3D, number: int, checkpoint) -> void:
 	
 	if number:
 		checkpoint_number = number
+		
+func reach_split(id: String) -> void:
+	if not timer_running or finished:
+		return
+		
+	var ghost_time = run_ghost.record_split(id, run_time)
+	if ghost_time == null:
+		return
+		
+	var difference = run_time - float(ghost_time)
+	split_label.text = "%+.2f s" % difference
+	split_label.modulate = Color("80E6AB") if difference <= 0.0 else Color("#FFAD83")
+	split_display_left = 2.0
+	split_label.show()
 	
 func respawn() -> void:
 	if is_instance_valid(held_object):
@@ -373,6 +389,11 @@ func build_hud() -> void:
 	canvas.add_child(complete_label)
 	
 func update_hud(delta) -> void:
+	if split_display_left > 0.0:
+		split_display_left = maxf(0.0, split_display_left - delta)
+		if split_display_left == 0.0:
+			split_label.hide()
+	
 	if timer_running:
 		run_time += delta
 		run_ghost.tick(run_time, global_position, global_rotation.y)
@@ -426,6 +447,7 @@ func finish_level(next_level: String, medal_times: Array = []) -> void:
 	finished = true
 	timer_running = false
 	run_ghost.finish(run_time, global_position, global_rotation.y)
+	split_label.hide()
 	
 	next_level_path = next_level
 	
