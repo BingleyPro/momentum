@@ -19,9 +19,6 @@ mono_crash.*.json
 addons/godot_super-wakatime/
 
 # Assets
-assets/materials
-assets/props
-assets/sounds
-assets/hdris
+assets/
 
 .DS_Store

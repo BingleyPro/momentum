@@ -178,6 +178,7 @@ func set_paused(value):
 	pause_menu.visible = value
 	if value:
 		Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
+		prompt_panel.hide()
 	else:
 		Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 		
@@ -328,7 +329,6 @@ func _process(delta) -> void:
 		return
 	
 	var action = ""
-	var world_position = Vector3.ZERO
 	
 	if raycast.is_colliding():
 		var target = raycast.get_collider()
@@ -338,9 +338,6 @@ func _process(delta) -> void:
 			
 		elif target.has_method("interact"):
 			action = "Interact"
-			
-		if not action.is_empty():
-			world_position = (raycast.get_collision_point() + raycast.get_collision_normal() * 0.12 + Vector3.UP * 0.25)
 		
 	if action.is_empty():
 		prompt_panel.hide()
@@ -350,14 +347,10 @@ func _process(delta) -> void:
 		action_label.text = action
 		prompt_panel.reset_size()
 		
-	prompt_panel.show()
+	var center = get_viewport().get_visible_rect().get_center()
+	prompt_panel.position = center + Vector2(-prompt_panel.size.x * 0.5, 90)
 		
-	var screen_position = camera.unproject_position(world_position)
-	
-	prompt_panel.position = screen_position - Vector2(
-		prompt_panel.size.x / 2,
-		prompt_panel.size.y + 12
-	)
+	prompt_panel.show()
 	
 func build_hud() -> void:
 	# Programatically build hud
