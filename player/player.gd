@@ -375,7 +375,7 @@ func build_hud() -> void:
 func update_hud(delta) -> void:
 	if timer_running:
 		run_time += delta
-		run_ghost.tick(run_time, global_position)
+		run_ghost.tick(run_time, global_position, global_rotation.y)
 		
 	var speed = get_horizontal_speed()
 	hud_label.text = "%4.1f m/s\n%s" % [speed, format_time(run_time)]
@@ -425,7 +425,7 @@ func finish_level(next_level: String, medal_times: Array = []) -> void:
 		return
 	finished = true
 	timer_running = false
-	run_ghost.finish(run_time, global_position)
+	run_ghost.finish(run_time, global_position, global_rotation.y)
 	
 	next_level_path = next_level
 	
@@ -536,7 +536,7 @@ func _physics_process(delta):
 	# Start timer if not already running
 	if not timer_running and (input_dir != Vector2.ZERO or Input.is_action_pressed("jump")):
 		timer_running = true
-		run_ghost.begin(get_tree().current_scene.scene_file_path, global_position)
+		run_ghost.begin(get_tree().current_scene.scene_file_path, global_position, global_rotation.y)
 	
 	# Player should move faster forwards
 	var backward_amount = maxf(0.0, input_dir.y)

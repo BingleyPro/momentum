@@ -39,9 +39,19 @@ stream_1/stream = ExtResource("2_yw30f")
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_dhdjk"]
 transparency = 1
 shading_mode = 0
-albedo_color = Color(1, 0.7058824, 0.36078432, 0.33333334)
+albedo_color = Color(0.5019608, 0.84705883, 1, 0.41960785)
 
 [sub_resource type="CapsuleMesh" id="CapsuleMesh_tb07l"]
+radius = 0.45
+height = 1.9
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_rgyib"]
+transparency = 1
+shading_mode = 0
+albedo_color = Color(0.9944169, 0.7537603, 1.540184e-06, 0.41960785)
+
+[sub_resource type="BoxMesh" id="BoxMesh_tb07l"]
+size = Vector3(0.5, 0.2, 0.2)
 
 [node name="Player" type="CharacterBody3D" unique_id=1333248885 groups=["jump_pad_activators", "plate_activators", "player"]]
 script = ExtResource("1_oul6g")
@@ -50,6 +60,7 @@ script = ExtResource("1_oul6g")
 shape = SubResource("CapsuleShape3D_tb07l")
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=368755975]
+visible = false
 mesh = SubResource("CapsuleMesh_kqu6x")
 
 [node name="Head" type="Node3D" parent="." unique_id=1335397427]
@@ -146,8 +157,12 @@ volume_db = -3.0
 bus = &"Effects"
 
 [node name="RunGhost" type="MeshInstance3D" parent="." unique_id=800986305]
-visible = false
 material_override = SubResource("StandardMaterial3D_dhdjk")
 cast_shadow = 0
 mesh = SubResource("CapsuleMesh_tb07l")
 script = ExtResource("8_rgyib")
+
+[node name="Visor" type="MeshInstance3D" parent="RunGhost" unique_id=1358054469]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, -0.4)
+material_override = SubResource("StandardMaterial3D_rgyib")
+mesh = SubResource("BoxMesh_tb07l")
