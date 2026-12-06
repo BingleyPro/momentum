@@ -125,6 +125,7 @@ var pre_move_velocity = Vector3.ZERO
 @onready var camera: Camera3D = $Head/Camera3D
 @onready var raycast: RayCast3D = $Head/RayCast3D
 @onready var hold_point: Marker3D = $Head/HoldPoint
+@onready var run_ghost = $RunGhost
 
 @onready var prompt_panel: PanelContainer = $CanvasLayer/PromptPanel
 @onready var action_label: Label = $CanvasLayer/PromptPanel/HBoxContainer/ActionLabel
@@ -374,6 +375,7 @@ func build_hud() -> void:
 func update_hud(delta) -> void:
 	if timer_running:
 		run_time += delta
+		run_ghost.tick(run_time, global_position)
 		
 	var speed = get_horizontal_speed()
 	hud_label.text = "%4.1f m/s\n%s" % [speed, format_time(run_time)]
@@ -423,6 +425,8 @@ func finish_level(next_level: String, medal_times: Array = []) -> void:
 		return
 	finished = true
 	timer_running = false
+	run_ghost.finish(run_time, global_position)
+	
 	next_level_path = next_level
 	
 	velocity = Vector3.ZERO
@@ -532,6 +536,7 @@ func _physics_process(delta):
 	# Start timer if not already running
 	if not timer_running and (input_dir != Vector2.ZERO or Input.is_action_pressed("jump")):
 		timer_running = true
+		run_ghost.begin(get_tree().current_scene.scene_file_path, global_position)
 	
 	# Player should move faster forwards
 	var backward_amount = maxf(0.0, input_dir.y)

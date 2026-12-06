@@ -7,6 +7,7 @@
 [ext_resource type="AudioStream" uid="uid://dkdw0uxlbbbt4" path="res://assets/sounds/421133__giocosound__footstep_metal_2.wav" id="2_yw30f"]
 [ext_resource type="PackedScene" uid="uid://dqyghshie7cmi" path="res://menus/settings_menu.tscn" id="3_g6k8r"]
 [ext_resource type="AudioStream" uid="uid://r3mk4iqvjodp" path="res://assets/sounds/384635__morganpurkis__concrete-footstep-1.wav" id="3_yw30f"]
+[ext_resource type="Script" uid="uid://cq1xhfpjyfyek" path="res://player/run_ghost.gd" id="8_rgyib"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_tb07l"]
 
@@ -34,6 +35,13 @@ streams_count = 2
 stream_0/stream = ExtResource("3_yw30f")
 stream_0/weight = 2.0
 stream_1/stream = ExtResource("2_yw30f")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_dhdjk"]
+transparency = 1
+shading_mode = 0
+albedo_color = Color(1, 0.7058824, 0.36078432, 0.33333334)
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_tb07l"]
 
 [node name="Player" type="CharacterBody3D" unique_id=1333248885 groups=["jump_pad_activators", "plate_activators", "player"]]
 script = ExtResource("1_oul6g")
@@ -136,3 +144,10 @@ bus = &"Ambience"
 stream = SubResource("AudioStreamRandomizer_5yd65")
 volume_db = -3.0
 bus = &"Effects"
+
+[node name="RunGhost" type="MeshInstance3D" parent="." unique_id=800986305]
+visible = false
+material_override = SubResource("StandardMaterial3D_dhdjk")
+cast_shadow = 0
+mesh = SubResource("CapsuleMesh_tb07l")
+script = ExtResource("8_rgyib")
