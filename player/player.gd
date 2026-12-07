@@ -115,7 +115,6 @@ var shake = 0.0
 var step_distance = 0.0
 var air_fall_speed = 0.0
 
-var base_fov: float
 var hud_label: Label
 var complete_label: Label
 var split_display_left = 0.0
@@ -147,7 +146,6 @@ func _ready() -> void:
 	standing_head_y = head.position.y
 	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 	
-	base_fov = camera.fov
 	floor_snap_length = 0.5
 	build_hud()
 	
@@ -408,13 +406,15 @@ func update_hud(delta) -> void:
 	if Settings.get_option("hud", "show_speed", true):
 		hud_label.text = "%4.1f m/s\n%s" % [speed, format_time(run_time)]
 	
-	# Increase FOV
-	var t = clampf(inverse_lerp(SPRINT_SPEED, FOV_MAX_SPEED, speed), 0.0, 1.0)
-	if Settings.get_option("controls", "speed_fov", true):
-		camera.fov = lerpf(camera.fov, base_fov + FOV_BOOST * t, 1.0 - exp(-8.0 * delta))
-	else:
-		camera.fov = lerpf(camera.fov, base_fov, 1.0 - exp(-8.0 * delta))
+	# Field of view
+	var target_fov = float(Settings.get_option("graphics", "base_fov", 75.0))
 	
+	if Settings.get_option("controls", "speed_fov", true):
+		var speed_amount = clampf(inverse_lerp(SPRINT_SPEED, FOV_MAX_SPEED, speed), 0.0, 1.0)
+		target_fov += FOV_BOOST * speed_amount
+		
+	camera.fov = lerpf(camera.fov, target_fov, 1.0 - exp(-8.0 * delta))
+
 	# Shake
 	shake = maxf(shake - delta * 2.0, 0.0)
 	

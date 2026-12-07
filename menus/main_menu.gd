@@ -43,6 +43,11 @@ func _on_level_5_pressed():
 
 func _on_reset_pressed():
 	DirAccess.remove_absolute("user://best_times.cfg")
+	
+	for file_name in DirAccess.get_files_at("user://"):
+		if file_name.begins_with("ghost_") and file_name.ends_with("cfg"):
+			DirAccess.remove_absolute("user://" + file_name)
+	
 	_ready()
 
 func _on_settings_pressed():

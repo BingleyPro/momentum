@@ -19,6 +19,7 @@ func _ready() -> void:
 		
 	bind_toggle(%Fullscreen/CheckButton, "graphics", "fullscreen", false, Settings.apply_display)
 	bind_toggle(%VSync/CheckButton, "graphics", "vsync", true, Settings.apply_display)
+	bind_slider(%FieldOfView/HSlider, "graphics", "base_fov", 75.0)
 	bind_slider(%MasterVolume/HSlider, "audio", "master", 100.0, Settings.apply_audio)
 	bind_slider(%EffectsVolume/HSlider, "audio", "effects", 100.0, Settings.apply_audio)
 	bind_slider(%AmbienceVolume/HSlider, "audio", "ambience", 100.0, Settings.apply_audio)
