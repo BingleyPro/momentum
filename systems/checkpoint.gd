@@ -9,6 +9,7 @@ extends Area3D
 
 @onready var spawn_point = $SpawnLocation
 @onready var trigger_preview = $TriggerPreview
+@export var reset_animation: AnimationPlayer
 
 var saved_states = {}
 
@@ -41,3 +42,8 @@ func restore_puzzle_state() -> void:
 		if is_instance_valid(node):
 			if node.has_method("restore_checkpoint_state"):
 				node.restore_checkpoint_state(saved_states[node])
+				
+	if reset_animation:
+		reset_animation.play("open")
+		reset_animation.seek(0.0, true)
+		reset_animation.pause()
