@@ -1212,7 +1212,10 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -34, 12, -5)
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -34, 18, -25)
 
 [node name="Floor86" parent="RoomA/Geometry/Floors" unique_id=166858945 instance=ExtResource("2_2lx8q")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -34, 18, -29)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -36, 18, -29)
+
+[node name="Floor88" parent="RoomA/Geometry/Floors" unique_id=808130748 instance=ExtResource("2_2lx8q")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -32, 18, -29)
 
 [node name="Floor75" parent="RoomA/Geometry/Floors" unique_id=1261506838 instance=ExtResource("2_2lx8q")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -34, 18, -21)
@@ -3985,7 +3988,7 @@ transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -46,
 [node name="Checkpoint2" parent="RoomC/Geometry/GeneratedWalls" unique_id=1230310121 node_paths=PackedStringArray("reset_nodes") instance=ExtResource("11_bvs0l")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -15, 6, -35)
 checkpoint_number = 2
-reset_nodes = [NodePath("../../Box"), null]
+reset_nodes = [NodePath("../../Box")]
 
 [node name="Floor67" parent="RoomC/Geometry" unique_id=1385398571 instance=ExtResource("2_2lx8q")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -22, 6, -37)
@@ -10925,8 +10928,10 @@ transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, -26,
 
 [node name="JumpPad" parent="." unique_id=271915712 instance=ExtResource("24_ve5dk")]
 transform = Transform3D(0.99999994, 0, 0, 0, 0.99999994, 0, 0, 0, 1, -94.5, -14, -94)
-launch_velocity = Vector3(0, 0, 0)
+launch_velocity = Vector3(11, 34, 11.9)
 cooldown = 0.4
+preview_start_offset = Vector3(-0.4, 1, 0)
+landing_world_y = 18.0
 
 [editable path="RoomC/Geometry/BreakableWall"]
 [editable path="RoomC/Geometry/BreakableWall2"]
