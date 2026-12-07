@@ -17,7 +17,7 @@ This is a 3D game built in Godot. My goal is for it to be a game with fun moment
 
 ### Levels
 
-There are currently four levels. Level 1 introduces you to the basics, level 2 introduces some aerial mechanics, level 3 introduces breakable glass and speed gates, and level 4 introduces coloured lighting and mechanics.
+There are currently five levels. Level 1 introduces you to the basics, level 2 introduces some aerial mechanics, level 3 introduces breakable glass and speed gates, level 4 introduces coloured lighting and mechanics, and the level 5 combines many different puzzles and rooms.
 
 ## Why I made it
 
@@ -34,6 +34,7 @@ For the puzzles, I was probably most inspired by the classic Portal 2. So far, s
 
     - macOS: Momentum.dmg
     - Windows: Momentum.exe
+    - Linux (x86-64 systems): Momentum.x86_64
 3. Follow the steps for your computer below.
 
 ### macOS
@@ -47,6 +48,12 @@ For the puzzles, I was probably most inspired by the classic Portal 2. So far, s
 
 1. Run the Momentum.exe.
 2. If a message saying "Windows protected your PC" or similiar, click More info and Run anyway.
+
+## Linux
+
+1. Open a terminal in the folder containing the game.
+2. Run `chmod +x Momentum.x86_64`
+3. Run `./Momentum.x86_64` to launch the game.
 
 ## Controls
 
