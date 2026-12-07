@@ -65,9 +65,10 @@ horizontal_alignment = 1
 [node name="Tabs" type="TabContainer" parent="Center/Panel/Body" unique_id=2087181672]
 layout_mode = 2
 size_flags_vertical = 3
-current_tab = 0
+current_tab = 2
 
 [node name="Display" type="VBoxContainer" parent="Center/Panel/Body/Tabs" unique_id=1209006881]
+visible = false
 layout_mode = 2
 theme_override_constants/separation = 24
 metadata/_tab_index = 0
@@ -202,7 +203,6 @@ layout_mode = 2
 size_flags_vertical = 5
 
 [node name="Controls" type="VBoxContainer" parent="Center/Panel/Body/Tabs" unique_id=661655494]
-visible = false
 layout_mode = 2
 theme_override_constants/separation = 24
 metadata/_tab_index = 2
@@ -283,6 +283,54 @@ text = "Lower camera while sliding"
 custom_minimum_size = Vector2(150, 0)
 layout_mode = 2
 size_flags_horizontal = 9
+
+[node name="ShowGhost" type="HBoxContainer" parent="Center/Panel/Body/Tabs/Controls" unique_id=671246601]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 132)
+layout_mode = 2
+
+[node name="Label" type="Label" parent="Center/Panel/Body/Tabs/Controls/ShowGhost" unique_id=2131752426]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Show ghost"
+
+[node name="CheckButton" type="CheckButton" parent="Center/Panel/Body/Tabs/Controls/ShowGhost" unique_id=2013217507]
+custom_minimum_size = Vector2(150, 0)
+layout_mode = 2
+size_flags_horizontal = 9
+button_pressed = true
+
+[node name="ShowSplitTimes" type="HBoxContainer" parent="Center/Panel/Body/Tabs/Controls" unique_id=447742358]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 132)
+layout_mode = 2
+
+[node name="Label" type="Label" parent="Center/Panel/Body/Tabs/Controls/ShowSplitTimes" unique_id=888328482]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Show split times"
+
+[node name="CheckButton" type="CheckButton" parent="Center/Panel/Body/Tabs/Controls/ShowSplitTimes" unique_id=1676956915]
+custom_minimum_size = Vector2(150, 0)
+layout_mode = 2
+size_flags_horizontal = 9
+button_pressed = true
+
+[node name="ShowSpeed" type="HBoxContainer" parent="Center/Panel/Body/Tabs/Controls" unique_id=110216787]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 132)
+layout_mode = 2
+
+[node name="Label" type="Label" parent="Center/Panel/Body/Tabs/Controls/ShowSpeed" unique_id=874477152]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Show speed"
+
+[node name="CheckButton" type="CheckButton" parent="Center/Panel/Body/Tabs/Controls/ShowSpeed" unique_id=24620587]
+custom_minimum_size = Vector2(150, 0)
+layout_mode = 2
+size_flags_horizontal = 9
+button_pressed = true
 
 [node name="Footer" type="HBoxContainer" parent="Center/Panel/Body" unique_id=844124272]
 layout_mode = 2

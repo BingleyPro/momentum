@@ -27,6 +27,9 @@ func _ready() -> void:
 	bind_toggle(%SpeedFOV/CheckButton, "controls", "speed_fov", false)
 	bind_toggle(%CameraShake/CheckButton, "controls", "camera_shake", false)
 	bind_toggle(%SlideCamera/CheckButton, "controls", "slide_camera", false)
+	bind_toggle(%ShowGhost/CheckButton, "hud", "show_ghost", true)
+	bind_toggle(%ShowSplitTimes/CheckButton, "hud", "show_split_times", true)
+	bind_toggle(%ShowSpeed/CheckButton, "hud", "show_speed", true)
 	
 	back.pressed.connect(func() -> void:
 		close(not back.has_focus(true)))

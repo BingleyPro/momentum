@@ -48,6 +48,10 @@ func begin(level_path: String, start_position: Vector3, yaw: float) -> void:
 		replay_splits = file.get_value("run", "splits", {})
 		
 func tick(time: float, player_position: Vector3, yaw: float) -> void:
+	if not Settings.get_option("hud", "show_ghost", true):
+		visible = false
+		return
+	
 	if times.is_empty():
 		return
 		

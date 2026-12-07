@@ -314,7 +314,7 @@ func reach_split(id: String) -> void:
 		return
 		
 	var ghost_time = run_ghost.record_split(id, run_time)
-	if ghost_time == null:
+	if ghost_time == null or not Settings.get_option("hud", "show_split_times", true):
 		return
 		
 	var difference = run_time - float(ghost_time)
@@ -389,6 +389,10 @@ func build_hud() -> void:
 	canvas.add_child(complete_label)
 	
 func update_hud(delta) -> void:
+	if not Settings.get_option("hud", "show_split_times", true):
+		split_display_left = 0.0
+		split_label.hide()
+	
 	if split_display_left > 0.0:
 		split_display_left = maxf(0.0, split_display_left - delta)
 		if split_display_left == 0.0:
@@ -399,7 +403,10 @@ func update_hud(delta) -> void:
 		run_ghost.tick(run_time, global_position, global_rotation.y)
 		
 	var speed = get_horizontal_speed()
-	hud_label.text = "%4.1f m/s\n%s" % [speed, format_time(run_time)]
+	
+	hud_label.text = format_time(run_time)
+	if Settings.get_option("hud", "show_speed", true):
+		hud_label.text = "%4.1f m/s\n%s" % [speed, format_time(run_time)]
 	
 	# Increase FOV
 	var t = clampf(inverse_lerp(SPRINT_SPEED, FOV_MAX_SPEED, speed), 0.0, 1.0)
