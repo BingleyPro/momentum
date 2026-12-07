@@ -14,6 +14,7 @@
 [ext_resource type="PackedScene" uid="uid://de8lbyfuyu8q3" path="res://systems/checkpoint.tscn" id="11_bvs0l"]
 [ext_resource type="PackedScene" uid="uid://tsspptg7w1ba" path="res://building/wall_1m.tscn" id="11_io7ik"]
 [ext_resource type="PackedScene" uid="uid://cm1xd6slfw28i" path="res://puzzles/interactables/button/button.tscn" id="11_vqd15"]
+[ext_resource type="PackedScene" uid="uid://qwtyt0oobjyo" path="res://systems/finish.tscn" id="12_5ira7"]
 [ext_resource type="PackedScene" uid="uid://jldhvsti4iwv" path="res://puzzles/moveable/box/box.tscn" id="14_6wav4"]
 [ext_resource type="PackedScene" uid="uid://cm13yd7dn1uuk" path="res://player/player.tscn" id="14_mf48c"]
 [ext_resource type="PackedScene" uid="uid://djwmvgp6tfju6" path="res://systems/kill_zone.tscn" id="15_338c1"]
@@ -23,6 +24,7 @@
 [ext_resource type="PackedScene" uid="uid://7a43qqvhlqtc" path="res://puzzles/momentum/breakable_wall_2m.tscn" id="21_s02xn"]
 [ext_resource type="PackedScene" uid="uid://0r4m4ig7yg4f" path="res://puzzles/momentum/speed_gate.tscn" id="22_jhdtp"]
 [ext_resource type="PackedScene" uid="uid://cljf310hdfnlq" path="res://puzzles/momentum/breakable_wall_11m.tscn" id="23_ts1hv"]
+[ext_resource type="PackedScene" uid="uid://dwu38otejeek1" path="res://puzzles/interactables/jump_pad/jump_pad.tscn" id="24_ve5dk"]
 
 [sub_resource type="PanoramaSkyMaterial" id="PanoramaSkyMaterial_a7eeq"]
 panorama = ExtResource("1_2bv6r")
@@ -43,33 +45,6 @@ volumetric_fog_length = 256.0
 
 [sub_resource type="PhysicsMaterial" id="PhysicsMaterial_s02xn"]
 friction = 0.05
-
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_jhdtp"]
-transparency = 1
-albedo_color = Color(1, 1, 1, 0.3)
-metallic = 0.25
-metallic_specular = 1.0
-roughness = 0.0
-ao_light_affect = 1.0
-refraction_scale = -1.0
-
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ts1hv"]
-transparency = 1
-albedo_color = Color(1, 1, 1, 0.3)
-metallic = 0.25
-metallic_specular = 1.0
-roughness = 0.0
-ao_light_affect = 1.0
-refraction_scale = -1.0
-
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ve5dk"]
-transparency = 1
-albedo_color = Color(1, 1, 1, 0.3)
-metallic = 0.25
-metallic_specular = 1.0
-roughness = 0.0
-ao_light_affect = 1.0
-refraction_scale = -1.0
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_5ira7"]
 transparency = 1
@@ -692,10 +667,37 @@ roughness = 0.0
 ao_light_affect = 1.0
 refraction_scale = -1.0
 
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_f2lsn"]
+transparency = 1
+albedo_color = Color(1, 1, 1, 0.3)
+metallic = 0.25
+metallic_specular = 1.0
+roughness = 0.0
+ao_light_affect = 1.0
+refraction_scale = -1.0
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_8jol8"]
+transparency = 1
+albedo_color = Color(1, 1, 1, 0.3)
+metallic = 0.25
+metallic_specular = 1.0
+roughness = 0.0
+ao_light_affect = 1.0
+refraction_scale = -1.0
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ipwea"]
+transparency = 1
+albedo_color = Color(1, 1, 1, 0.3)
+metallic = 0.25
+metallic_specular = 1.0
+roughness = 0.0
+ao_light_affect = 1.0
+refraction_scale = -1.0
+
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_rfcnd"]
 albedo_color = Color(1.3957917e-06, 0.5935676, 0.31475365, 1)
 
-[sub_resource type="BoxShape3D" id="BoxShape3D_ts1hv"]
+[sub_resource type="BoxShape3D" id="BoxShape3D_wegx7"]
 size = Vector3(11, 3, 0.4)
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_qa7qo"]
@@ -704,18 +706,18 @@ cull_mode = 2
 shading_mode = 0
 albedo_color = Color(0.3532609, 0.6258345, 1, 0.4)
 
-[sub_resource type="BoxMesh" id="BoxMesh_gnm6c"]
+[sub_resource type="BoxMesh" id="BoxMesh_pxnx0"]
 size = Vector3(11, 3, 0.4)
 
 [sub_resource type="BoxMesh" id="BoxMesh_jhdtp"]
-size = Vector3(94, 50, 2)
+size = Vector3(76, 50, 2)
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ffp3j"]
 transparency = 1
 albedo_color = Color(0, 0, 0, 0.3137255)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_tb07l"]
-size = Vector3(94, 50, 2)
+size = Vector3(77, 50, 2)
 
 [sub_resource type="BoxMesh" id="BoxMesh_ts1hv"]
 size = Vector3(0.5, 20, 11)
@@ -726,7 +728,7 @@ size = Vector3(0.5, 20, 11)
 [sub_resource type="PhysicsMaterial" id="PhysicsMaterial_jhdtp"]
 friction = 0.05
 
-[sub_resource type="BoxShape3D" id="BoxShape3D_5ira7"]
+[sub_resource type="BoxShape3D" id="BoxShape3D_d1n27"]
 size = Vector3(11, 3, 0.4)
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_gnm6c"]
@@ -735,7 +737,7 @@ cull_mode = 2
 shading_mode = 0
 albedo_color = Color(0.8263909, 0.12527996, 0.16173917, 0.4)
 
-[sub_resource type="BoxMesh" id="BoxMesh_f2lsn"]
+[sub_resource type="BoxMesh" id="BoxMesh_gj21n"]
 size = Vector3(11, 3, 0.4)
 
 [node name="Level05" type="Node3D" unique_id=585010124]
@@ -1209,6 +1211,9 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -34, 12, -5)
 [node name="Floor74" parent="RoomA/Geometry/Floors" unique_id=680191679 instance=ExtResource("2_2lx8q")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -34, 18, -25)
 
+[node name="Floor86" parent="RoomA/Geometry/Floors" unique_id=166858945 instance=ExtResource("2_2lx8q")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -34, 18, -29)
+
 [node name="Floor75" parent="RoomA/Geometry/Floors" unique_id=1261506838 instance=ExtResource("2_2lx8q")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -34, 18, -21)
 
@@ -1242,6 +1247,9 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -34, 18, 15)
 [node name="Floor85" parent="RoomA/Geometry/Floors" unique_id=13784568 instance=ExtResource("2_2lx8q")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -34, 18, 19)
 
+[node name="Floor87" parent="RoomA/Geometry/Floors" unique_id=144592379 instance=ExtResource("2_2lx8q")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -34, 18, 23)
+
 [node name="Floor72" parent="RoomA/Geometry/Floors" unique_id=1431979230 instance=ExtResource("2_2lx8q")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -42, 12, -5)
 
@@ -1251,8 +1259,12 @@ ramp_length = 12.0
 ramp_width = 4.0
 ramp_height = 12.0
 
-[node name="Checkpoint1" parent="RoomA/Geometry/Floors" unique_id=1716444885 instance=ExtResource("11_bvs0l")]
+[node name="Checkpoint1" parent="RoomA/Geometry/Floors" unique_id=1716444885 node_paths=PackedStringArray("reset_nodes") instance=ExtResource("11_bvs0l")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -38, 6, 5)
+reset_nodes = [NodePath("../../../../RoomB/Box")]
+
+[node name="Finish" parent="RoomA/Geometry/Floors" unique_id=1352861891 instance=ExtResource("12_5ira7")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -32, 17, 28)
 
 [node name="Floor5" parent="RoomA/Geometry" unique_id=1537358685 instance=ExtResource("2_2lx8q")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -46, 0, -1)
@@ -1319,9 +1331,6 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -30, 0, 19)
 
 [node name="Floor41" parent="RoomA/Geometry" unique_id=569427560 instance=ExtResource("2_2lx8q")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -34, 0, 19)
-
-[node name="Floor32" parent="RoomA/Geometry" unique_id=2075129178 instance=ExtResource("2_2lx8q")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -52, 7, 26)
 
 [node name="Floor33" parent="RoomA/Geometry" unique_id=1696031502 instance=ExtResource("2_2lx8q")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -38, 0, 19)
@@ -1973,17 +1982,11 @@ transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -42,
 [node name="Generated_S_-42_8m7" parent="RoomA/Geometry/GeneratedWalls" unique_id=78067866 instance=ExtResource("4_01x3r")]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -34, 18, 23)
 
-[node name="Generated_S_-34_8m7" parent="RoomA/Geometry/GeneratedWalls" unique_id=1668642094 instance=ExtResource("4_01x3r")]
-transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -26, 18, 23)
-
 [node name="Generated_N_-50_8m7" parent="RoomA/Geometry/GeneratedWalls" unique_id=1477372862 instance=ExtResource("4_01x3r")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -50, 18, -25)
 
 [node name="Generated_N_-42_8m7" parent="RoomA/Geometry/GeneratedWalls" unique_id=1722526867 instance=ExtResource("4_01x3r")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -42, 18, -25)
-
-[node name="Generated_N_-34_8m7" parent="RoomA/Geometry/GeneratedWalls" unique_id=508890118 instance=ExtResource("4_01x3r")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -34, 18, -25)
 
 [node name="Generated_E_-25_8m8" parent="RoomA/Geometry/GeneratedWalls" unique_id=1586077793 instance=ExtResource("4_01x3r")]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -26, 21, -25)
@@ -2285,9 +2288,8 @@ gate_type = 3
 inputs = [NodePath("../YellowDirect")]
 outputs = [NodePath("../YellowDoor1")]
 
-[node name="Player" parent="RoomA" unique_id=1333248885 node_paths=PackedStringArray("start_at_checkpoint") instance=ExtResource("14_mf48c")]
+[node name="Player" parent="RoomA" unique_id=1333248885 instance=ExtResource("14_mf48c")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -38, 1, 17)
-start_at_checkpoint = NodePath("../../RoomF/Geometry/floorf/Checkpoint6")
 
 [node name="BlueShortcut" parent="RoomA" unique_id=2146755634 node_paths=PackedStringArray("inputs", "outputs") instance=ExtResource("9_io7ik")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -40, 6, 9)
@@ -3980,9 +3982,10 @@ transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -46,
 [node name="Generated_W_-41_8m7" parent="RoomC/Geometry/GeneratedWalls" unique_id=1371875386 instance=ExtResource("4_01x3r")]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -46, 24, -33)
 
-[node name="Checkpoint2" parent="RoomC/Geometry/GeneratedWalls" unique_id=1230310121 instance=ExtResource("11_bvs0l")]
+[node name="Checkpoint2" parent="RoomC/Geometry/GeneratedWalls" unique_id=1230310121 node_paths=PackedStringArray("reset_nodes") instance=ExtResource("11_bvs0l")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -15, 6, -35)
 checkpoint_number = 2
+reset_nodes = [NodePath("../../Box"), null]
 
 [node name="Floor67" parent="RoomC/Geometry" unique_id=1385398571 instance=ExtResource("2_2lx8q")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -22, 6, -37)
@@ -5935,7 +5938,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -46, 0, -97)
 break_speed = 20.0
 
 [node name="MeshInstance3D" parent="RoomC/Geometry/BreakableWall" index="1" unique_id=1302427689]
-surface_material_override/0 = SubResource("StandardMaterial3D_jhdtp")
+surface_material_override/0 = SubResource("StandardMaterial3D_5ira7")
 
 [node name="Label3D" parent="RoomC/Geometry/BreakableWall" index="3" unique_id=97193038]
 visible = false
@@ -5946,7 +5949,7 @@ transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -44,
 break_speed = 20.0
 
 [node name="MeshInstance3D" parent="RoomC/Geometry/BreakableWall2" index="1" unique_id=1302427689]
-surface_material_override/0 = SubResource("StandardMaterial3D_ts1hv")
+surface_material_override/0 = SubResource("StandardMaterial3D_dewil")
 
 [node name="Label3D" parent="RoomC/Geometry/BreakableWall2" index="3" unique_id=97193038]
 visible = false
@@ -5957,7 +5960,7 @@ transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -44,
 break_speed = 20.0
 
 [node name="MeshInstance3D" parent="RoomC/Geometry/BreakableWall3" index="1" unique_id=1302427689]
-surface_material_override/0 = SubResource("StandardMaterial3D_ve5dk")
+surface_material_override/0 = SubResource("StandardMaterial3D_4ivwi")
 
 [node name="Label3D" parent="RoomC/Geometry/BreakableWall3" index="3" unique_id=97193038]
 visible = false
@@ -5968,7 +5971,7 @@ transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -44,
 break_speed = 20.0
 
 [node name="MeshInstance3D" parent="RoomC/Geometry/BreakableWall4" index="1" unique_id=1302427689]
-surface_material_override/0 = SubResource("StandardMaterial3D_5ira7")
+surface_material_override/0 = SubResource("StandardMaterial3D_3gq6l")
 
 [node name="Label3D" parent="RoomC/Geometry/BreakableWall4" index="3" unique_id=97193038]
 visible = false
@@ -5979,7 +5982,7 @@ transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -44,
 break_speed = 20.0
 
 [node name="MeshInstance3D" parent="RoomC/Geometry/BreakableWall5" index="1" unique_id=1302427689]
-surface_material_override/0 = SubResource("StandardMaterial3D_dewil")
+surface_material_override/0 = SubResource("StandardMaterial3D_nk5qp")
 
 [node name="Label3D" parent="RoomC/Geometry/BreakableWall5" index="3" unique_id=97193038]
 visible = false
@@ -5990,7 +5993,7 @@ transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -44,
 break_speed = 20.0
 
 [node name="MeshInstance3D" parent="RoomC/Geometry/BreakableWall6" index="1" unique_id=1302427689]
-surface_material_override/0 = SubResource("StandardMaterial3D_4ivwi")
+surface_material_override/0 = SubResource("StandardMaterial3D_q6sq2")
 
 [node name="Label3D" parent="RoomC/Geometry/BreakableWall6" index="3" unique_id=97193038]
 visible = false
@@ -6001,7 +6004,7 @@ transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -44,
 break_speed = 20.0
 
 [node name="MeshInstance3D" parent="RoomC/Geometry/BreakableWall7" index="1" unique_id=1302427689]
-surface_material_override/0 = SubResource("StandardMaterial3D_3gq6l")
+surface_material_override/0 = SubResource("StandardMaterial3D_kiqsi")
 
 [node name="Label3D" parent="RoomC/Geometry/BreakableWall7" index="3" unique_id=97193038]
 visible = false
@@ -6012,7 +6015,7 @@ transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -44,
 break_speed = 20.0
 
 [node name="MeshInstance3D" parent="RoomC/Geometry/BreakableWall8" index="1" unique_id=1302427689]
-surface_material_override/0 = SubResource("StandardMaterial3D_nk5qp")
+surface_material_override/0 = SubResource("StandardMaterial3D_xjor7")
 
 [node name="Label3D" parent="RoomC/Geometry/BreakableWall8" index="3" unique_id=97193038]
 visible = false
@@ -6023,7 +6026,7 @@ transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -44,
 break_speed = 20.0
 
 [node name="MeshInstance3D" parent="RoomC/Geometry/BreakableWall9" index="1" unique_id=1302427689]
-surface_material_override/0 = SubResource("StandardMaterial3D_q6sq2")
+surface_material_override/0 = SubResource("StandardMaterial3D_5b3ei")
 
 [node name="Label3D" parent="RoomC/Geometry/BreakableWall9" index="3" unique_id=97193038]
 visible = false
@@ -6034,7 +6037,7 @@ transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -44,
 break_speed = 20.0
 
 [node name="MeshInstance3D" parent="RoomC/Geometry/BreakableWall10" index="1" unique_id=1302427689]
-surface_material_override/0 = SubResource("StandardMaterial3D_kiqsi")
+surface_material_override/0 = SubResource("StandardMaterial3D_f5u48")
 
 [node name="Label3D" parent="RoomC/Geometry/BreakableWall10" index="3" unique_id=97193038]
 visible = false
@@ -6045,7 +6048,7 @@ transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -44,
 break_speed = 20.0
 
 [node name="MeshInstance3D" parent="RoomC/Geometry/BreakableWall11" index="1" unique_id=1302427689]
-surface_material_override/0 = SubResource("StandardMaterial3D_xjor7")
+surface_material_override/0 = SubResource("StandardMaterial3D_no61b")
 
 [node name="Label3D" parent="RoomC/Geometry/BreakableWall11" index="3" unique_id=97193038]
 visible = false
@@ -6056,7 +6059,7 @@ transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -44,
 break_speed = 20.0
 
 [node name="MeshInstance3D" parent="RoomC/Geometry/BreakableWall42" index="1" unique_id=1302427689]
-surface_material_override/0 = SubResource("StandardMaterial3D_5b3ei")
+surface_material_override/0 = SubResource("StandardMaterial3D_lqf3i")
 
 [node name="Label3D" parent="RoomC/Geometry/BreakableWall42" index="3" unique_id=97193038]
 visible = false
@@ -6067,7 +6070,7 @@ transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -44,
 break_speed = 20.0
 
 [node name="MeshInstance3D" parent="RoomC/Geometry/BreakableWall43" index="1" unique_id=1302427689]
-surface_material_override/0 = SubResource("StandardMaterial3D_f5u48")
+surface_material_override/0 = SubResource("StandardMaterial3D_03lud")
 
 [node name="Label3D" parent="RoomC/Geometry/BreakableWall43" index="3" unique_id=97193038]
 visible = false
@@ -6078,7 +6081,7 @@ transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -44,
 break_speed = 20.0
 
 [node name="MeshInstance3D" parent="RoomC/Geometry/BreakableWall44" index="1" unique_id=1302427689]
-surface_material_override/0 = SubResource("StandardMaterial3D_no61b")
+surface_material_override/0 = SubResource("StandardMaterial3D_eaoxb")
 
 [node name="Label3D" parent="RoomC/Geometry/BreakableWall44" index="3" unique_id=97193038]
 visible = false
@@ -6089,7 +6092,7 @@ transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -44,
 break_speed = 20.0
 
 [node name="MeshInstance3D" parent="RoomC/Geometry/BreakableWall45" index="1" unique_id=1302427689]
-surface_material_override/0 = SubResource("StandardMaterial3D_lqf3i")
+surface_material_override/0 = SubResource("StandardMaterial3D_okmtw")
 
 [node name="Label3D" parent="RoomC/Geometry/BreakableWall45" index="3" unique_id=97193038]
 visible = false
@@ -6100,7 +6103,7 @@ transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -44,
 break_speed = 20.0
 
 [node name="MeshInstance3D" parent="RoomC/Geometry/BreakableWall46" index="1" unique_id=1302427689]
-surface_material_override/0 = SubResource("StandardMaterial3D_03lud")
+surface_material_override/0 = SubResource("StandardMaterial3D_bb27a")
 
 [node name="Label3D" parent="RoomC/Geometry/BreakableWall46" index="3" unique_id=97193038]
 visible = false
@@ -6111,7 +6114,7 @@ transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -44,
 break_speed = 20.0
 
 [node name="MeshInstance3D" parent="RoomC/Geometry/BreakableWall47" index="1" unique_id=1302427689]
-surface_material_override/0 = SubResource("StandardMaterial3D_eaoxb")
+surface_material_override/0 = SubResource("StandardMaterial3D_bcpow")
 
 [node name="Label3D" parent="RoomC/Geometry/BreakableWall47" index="3" unique_id=97193038]
 visible = false
@@ -6122,7 +6125,7 @@ transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -44,
 break_speed = 20.0
 
 [node name="MeshInstance3D" parent="RoomC/Geometry/BreakableWall48" index="1" unique_id=1302427689]
-surface_material_override/0 = SubResource("StandardMaterial3D_okmtw")
+surface_material_override/0 = SubResource("StandardMaterial3D_ummj5")
 
 [node name="Label3D" parent="RoomC/Geometry/BreakableWall48" index="3" unique_id=97193038]
 visible = false
@@ -6133,7 +6136,7 @@ transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -44,
 break_speed = 20.0
 
 [node name="MeshInstance3D" parent="RoomC/Geometry/BreakableWall12" index="1" unique_id=1302427689]
-surface_material_override/0 = SubResource("StandardMaterial3D_bb27a")
+surface_material_override/0 = SubResource("StandardMaterial3D_t6h5s")
 
 [node name="Label3D" parent="RoomC/Geometry/BreakableWall12" index="3" unique_id=97193038]
 visible = false
@@ -6144,7 +6147,7 @@ transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -44,
 break_speed = 20.0
 
 [node name="MeshInstance3D" parent="RoomC/Geometry/BreakableWall13" index="1" unique_id=1302427689]
-surface_material_override/0 = SubResource("StandardMaterial3D_bcpow")
+surface_material_override/0 = SubResource("StandardMaterial3D_l8irj")
 
 [node name="Label3D" parent="RoomC/Geometry/BreakableWall13" index="3" unique_id=97193038]
 visible = false
@@ -6155,7 +6158,7 @@ transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -44,
 break_speed = 20.0
 
 [node name="MeshInstance3D" parent="RoomC/Geometry/BreakableWall14" index="1" unique_id=1302427689]
-surface_material_override/0 = SubResource("StandardMaterial3D_ummj5")
+surface_material_override/0 = SubResource("StandardMaterial3D_6shrc")
 
 [node name="Label3D" parent="RoomC/Geometry/BreakableWall14" index="3" unique_id=97193038]
 visible = false
@@ -6166,7 +6169,7 @@ transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -44,
 break_speed = 20.0
 
 [node name="MeshInstance3D" parent="RoomC/Geometry/BreakableWall15" index="1" unique_id=1302427689]
-surface_material_override/0 = SubResource("StandardMaterial3D_t6h5s")
+surface_material_override/0 = SubResource("StandardMaterial3D_3h3sv")
 
 [node name="Label3D" parent="RoomC/Geometry/BreakableWall15" index="3" unique_id=97193038]
 visible = false
@@ -6177,7 +6180,7 @@ transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -44,
 break_speed = 20.0
 
 [node name="MeshInstance3D" parent="RoomC/Geometry/BreakableWall16" index="1" unique_id=1302427689]
-surface_material_override/0 = SubResource("StandardMaterial3D_l8irj")
+surface_material_override/0 = SubResource("StandardMaterial3D_a5avb")
 
 [node name="Label3D" parent="RoomC/Geometry/BreakableWall16" index="3" unique_id=97193038]
 visible = false
@@ -6188,7 +6191,7 @@ transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -44,
 break_speed = 20.0
 
 [node name="MeshInstance3D" parent="RoomC/Geometry/BreakableWall17" index="1" unique_id=1302427689]
-surface_material_override/0 = SubResource("StandardMaterial3D_6shrc")
+surface_material_override/0 = SubResource("StandardMaterial3D_fofva")
 
 [node name="Label3D" parent="RoomC/Geometry/BreakableWall17" index="3" unique_id=97193038]
 visible = false
@@ -6199,7 +6202,7 @@ transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -44,
 break_speed = 20.0
 
 [node name="MeshInstance3D" parent="RoomC/Geometry/BreakableWall18" index="1" unique_id=1302427689]
-surface_material_override/0 = SubResource("StandardMaterial3D_3h3sv")
+surface_material_override/0 = SubResource("StandardMaterial3D_oexb0")
 
 [node name="Label3D" parent="RoomC/Geometry/BreakableWall18" index="3" unique_id=97193038]
 visible = false
@@ -6210,7 +6213,7 @@ transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -44,
 break_speed = 20.0
 
 [node name="MeshInstance3D" parent="RoomC/Geometry/BreakableWall19" index="1" unique_id=1302427689]
-surface_material_override/0 = SubResource("StandardMaterial3D_a5avb")
+surface_material_override/0 = SubResource("StandardMaterial3D_l5aw0")
 
 [node name="Label3D" parent="RoomC/Geometry/BreakableWall19" index="3" unique_id=97193038]
 visible = false
@@ -6221,7 +6224,7 @@ transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -44,
 break_speed = 20.0
 
 [node name="MeshInstance3D" parent="RoomC/Geometry/BreakableWall36" index="1" unique_id=1302427689]
-surface_material_override/0 = SubResource("StandardMaterial3D_fofva")
+surface_material_override/0 = SubResource("StandardMaterial3D_w4ts2")
 
 [node name="Label3D" parent="RoomC/Geometry/BreakableWall36" index="3" unique_id=97193038]
 visible = false
@@ -6232,7 +6235,7 @@ transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -44,
 break_speed = 20.0
 
 [node name="MeshInstance3D" parent="RoomC/Geometry/BreakableWall37" index="1" unique_id=1302427689]
-surface_material_override/0 = SubResource("StandardMaterial3D_oexb0")
+surface_material_override/0 = SubResource("StandardMaterial3D_sppis")
 
 [node name="Label3D" parent="RoomC/Geometry/BreakableWall37" index="3" unique_id=97193038]
 visible = false
@@ -6243,7 +6246,7 @@ transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -44,
 break_speed = 20.0
 
 [node name="MeshInstance3D" parent="RoomC/Geometry/BreakableWall38" index="1" unique_id=1302427689]
-surface_material_override/0 = SubResource("StandardMaterial3D_l5aw0")
+surface_material_override/0 = SubResource("StandardMaterial3D_sxhnl")
 
 [node name="Label3D" parent="RoomC/Geometry/BreakableWall38" index="3" unique_id=97193038]
 visible = false
@@ -6254,7 +6257,7 @@ transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -44,
 break_speed = 20.0
 
 [node name="MeshInstance3D" parent="RoomC/Geometry/BreakableWall39" index="1" unique_id=1302427689]
-surface_material_override/0 = SubResource("StandardMaterial3D_w4ts2")
+surface_material_override/0 = SubResource("StandardMaterial3D_d4ijq")
 
 [node name="Label3D" parent="RoomC/Geometry/BreakableWall39" index="3" unique_id=97193038]
 visible = false
@@ -6265,7 +6268,7 @@ transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -44,
 break_speed = 20.0
 
 [node name="MeshInstance3D" parent="RoomC/Geometry/BreakableWall40" index="1" unique_id=1302427689]
-surface_material_override/0 = SubResource("StandardMaterial3D_sppis")
+surface_material_override/0 = SubResource("StandardMaterial3D_gyo7n")
 
 [node name="Label3D" parent="RoomC/Geometry/BreakableWall40" index="3" unique_id=97193038]
 visible = false
@@ -6276,7 +6279,7 @@ transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -44,
 break_speed = 20.0
 
 [node name="MeshInstance3D" parent="RoomC/Geometry/BreakableWall41" index="1" unique_id=1302427689]
-surface_material_override/0 = SubResource("StandardMaterial3D_sxhnl")
+surface_material_override/0 = SubResource("StandardMaterial3D_uyj40")
 
 [node name="Label3D" parent="RoomC/Geometry/BreakableWall41" index="3" unique_id=97193038]
 visible = false
@@ -6287,7 +6290,7 @@ transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -44,
 break_speed = 20.0
 
 [node name="MeshInstance3D" parent="RoomC/Geometry/BreakableWall49" index="1" unique_id=1302427689]
-surface_material_override/0 = SubResource("StandardMaterial3D_d4ijq")
+surface_material_override/0 = SubResource("StandardMaterial3D_sgb0o")
 
 [node name="Label3D" parent="RoomC/Geometry/BreakableWall49" index="3" unique_id=97193038]
 visible = false
@@ -6298,7 +6301,7 @@ transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -44,
 break_speed = 20.0
 
 [node name="MeshInstance3D" parent="RoomC/Geometry/BreakableWall50" index="1" unique_id=1302427689]
-surface_material_override/0 = SubResource("StandardMaterial3D_gyo7n")
+surface_material_override/0 = SubResource("StandardMaterial3D_5rhy6")
 
 [node name="Label3D" parent="RoomC/Geometry/BreakableWall50" index="3" unique_id=97193038]
 visible = false
@@ -6309,7 +6312,7 @@ transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -44,
 break_speed = 20.0
 
 [node name="MeshInstance3D" parent="RoomC/Geometry/BreakableWall51" index="1" unique_id=1302427689]
-surface_material_override/0 = SubResource("StandardMaterial3D_uyj40")
+surface_material_override/0 = SubResource("StandardMaterial3D_je665")
 
 [node name="Label3D" parent="RoomC/Geometry/BreakableWall51" index="3" unique_id=97193038]
 visible = false
@@ -6320,7 +6323,7 @@ transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -44,
 break_speed = 20.0
 
 [node name="MeshInstance3D" parent="RoomC/Geometry/BreakableWall20" index="1" unique_id=1302427689]
-surface_material_override/0 = SubResource("StandardMaterial3D_sgb0o")
+surface_material_override/0 = SubResource("StandardMaterial3D_bb3b4")
 
 [node name="Label3D" parent="RoomC/Geometry/BreakableWall20" index="3" unique_id=97193038]
 visible = false
@@ -6331,7 +6334,7 @@ transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -44,
 break_speed = 20.0
 
 [node name="MeshInstance3D" parent="RoomC/Geometry/BreakableWall21" index="1" unique_id=1302427689]
-surface_material_override/0 = SubResource("StandardMaterial3D_5rhy6")
+surface_material_override/0 = SubResource("StandardMaterial3D_s52ri")
 
 [node name="Label3D" parent="RoomC/Geometry/BreakableWall21" index="3" unique_id=97193038]
 visible = false
@@ -6342,7 +6345,7 @@ transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -44,
 break_speed = 20.0
 
 [node name="MeshInstance3D" parent="RoomC/Geometry/BreakableWall22" index="1" unique_id=1302427689]
-surface_material_override/0 = SubResource("StandardMaterial3D_je665")
+surface_material_override/0 = SubResource("StandardMaterial3D_ri83y")
 
 [node name="Label3D" parent="RoomC/Geometry/BreakableWall22" index="3" unique_id=97193038]
 visible = false
@@ -6353,7 +6356,7 @@ transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -44,
 break_speed = 20.0
 
 [node name="MeshInstance3D" parent="RoomC/Geometry/BreakableWall23" index="1" unique_id=1302427689]
-surface_material_override/0 = SubResource("StandardMaterial3D_bb3b4")
+surface_material_override/0 = SubResource("StandardMaterial3D_nndrh")
 
 [node name="Label3D" parent="RoomC/Geometry/BreakableWall23" index="3" unique_id=97193038]
 visible = false
@@ -6364,7 +6367,7 @@ transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -44,
 break_speed = 20.0
 
 [node name="MeshInstance3D" parent="RoomC/Geometry/BreakableWall24" index="1" unique_id=1302427689]
-surface_material_override/0 = SubResource("StandardMaterial3D_s52ri")
+surface_material_override/0 = SubResource("StandardMaterial3D_crh4a")
 
 [node name="Label3D" parent="RoomC/Geometry/BreakableWall24" index="3" unique_id=97193038]
 visible = false
@@ -6375,7 +6378,7 @@ transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -44,
 break_speed = 20.0
 
 [node name="MeshInstance3D" parent="RoomC/Geometry/BreakableWall25" index="1" unique_id=1302427689]
-surface_material_override/0 = SubResource("StandardMaterial3D_ri83y")
+surface_material_override/0 = SubResource("StandardMaterial3D_5g371")
 
 [node name="Label3D" parent="RoomC/Geometry/BreakableWall25" index="3" unique_id=97193038]
 visible = false
@@ -6386,7 +6389,7 @@ transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -44,
 break_speed = 20.0
 
 [node name="MeshInstance3D" parent="RoomC/Geometry/BreakableWall26" index="1" unique_id=1302427689]
-surface_material_override/0 = SubResource("StandardMaterial3D_nndrh")
+surface_material_override/0 = SubResource("StandardMaterial3D_eitee")
 
 [node name="Label3D" parent="RoomC/Geometry/BreakableWall26" index="3" unique_id=97193038]
 visible = false
@@ -6397,7 +6400,7 @@ transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -44,
 break_speed = 20.0
 
 [node name="MeshInstance3D" parent="RoomC/Geometry/BreakableWall27" index="1" unique_id=1302427689]
-surface_material_override/0 = SubResource("StandardMaterial3D_crh4a")
+surface_material_override/0 = SubResource("StandardMaterial3D_d8vr6")
 
 [node name="Label3D" parent="RoomC/Geometry/BreakableWall27" index="3" unique_id=97193038]
 visible = false
@@ -6408,7 +6411,7 @@ transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -44,
 break_speed = 20.0
 
 [node name="MeshInstance3D" parent="RoomC/Geometry/BreakableWall31" index="1" unique_id=1302427689]
-surface_material_override/0 = SubResource("StandardMaterial3D_5g371")
+surface_material_override/0 = SubResource("StandardMaterial3D_ejx6n")
 
 [node name="Label3D" parent="RoomC/Geometry/BreakableWall31" index="3" unique_id=97193038]
 visible = false
@@ -6419,7 +6422,7 @@ transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -44,
 break_speed = 20.0
 
 [node name="MeshInstance3D" parent="RoomC/Geometry/BreakableWall32" index="1" unique_id=1302427689]
-surface_material_override/0 = SubResource("StandardMaterial3D_eitee")
+surface_material_override/0 = SubResource("StandardMaterial3D_s1fy0")
 
 [node name="Label3D" parent="RoomC/Geometry/BreakableWall32" index="3" unique_id=97193038]
 visible = false
@@ -6430,7 +6433,7 @@ transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -44,
 break_speed = 20.0
 
 [node name="MeshInstance3D" parent="RoomC/Geometry/BreakableWall33" index="1" unique_id=1302427689]
-surface_material_override/0 = SubResource("StandardMaterial3D_d8vr6")
+surface_material_override/0 = SubResource("StandardMaterial3D_vthvx")
 
 [node name="Label3D" parent="RoomC/Geometry/BreakableWall33" index="3" unique_id=97193038]
 visible = false
@@ -6441,7 +6444,7 @@ transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -44,
 break_speed = 20.0
 
 [node name="MeshInstance3D" parent="RoomC/Geometry/BreakableWall34" index="1" unique_id=1302427689]
-surface_material_override/0 = SubResource("StandardMaterial3D_ejx6n")
+surface_material_override/0 = SubResource("StandardMaterial3D_eywm4")
 
 [node name="Label3D" parent="RoomC/Geometry/BreakableWall34" index="3" unique_id=97193038]
 visible = false
@@ -6452,7 +6455,7 @@ transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -44,
 break_speed = 20.0
 
 [node name="MeshInstance3D" parent="RoomC/Geometry/BreakableWall35" index="1" unique_id=1302427689]
-surface_material_override/0 = SubResource("StandardMaterial3D_s1fy0")
+surface_material_override/0 = SubResource("StandardMaterial3D_i6l0e")
 
 [node name="Label3D" parent="RoomC/Geometry/BreakableWall35" index="3" unique_id=97193038]
 visible = false
@@ -6463,7 +6466,7 @@ transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -44,
 break_speed = 20.0
 
 [node name="MeshInstance3D" parent="RoomC/Geometry/BreakableWall52" index="1" unique_id=1302427689]
-surface_material_override/0 = SubResource("StandardMaterial3D_vthvx")
+surface_material_override/0 = SubResource("StandardMaterial3D_ax8l2")
 
 [node name="Label3D" parent="RoomC/Geometry/BreakableWall52" index="3" unique_id=97193038]
 visible = false
@@ -6474,7 +6477,7 @@ transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -44,
 break_speed = 20.0
 
 [node name="MeshInstance3D" parent="RoomC/Geometry/BreakableWall53" index="1" unique_id=1302427689]
-surface_material_override/0 = SubResource("StandardMaterial3D_eywm4")
+surface_material_override/0 = SubResource("StandardMaterial3D_esor4")
 
 [node name="Label3D" parent="RoomC/Geometry/BreakableWall53" index="3" unique_id=97193038]
 visible = false
@@ -6485,7 +6488,7 @@ transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -44,
 break_speed = 20.0
 
 [node name="MeshInstance3D" parent="RoomC/Geometry/BreakableWall54" index="1" unique_id=1302427689]
-surface_material_override/0 = SubResource("StandardMaterial3D_i6l0e")
+surface_material_override/0 = SubResource("StandardMaterial3D_nessl")
 
 [node name="Label3D" parent="RoomC/Geometry/BreakableWall54" index="3" unique_id=97193038]
 visible = false
@@ -6496,7 +6499,7 @@ transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -44,
 break_speed = 20.0
 
 [node name="MeshInstance3D" parent="RoomC/Geometry/BreakableWall55" index="1" unique_id=1302427689]
-surface_material_override/0 = SubResource("StandardMaterial3D_ax8l2")
+surface_material_override/0 = SubResource("StandardMaterial3D_ubplg")
 
 [node name="Label3D" parent="RoomC/Geometry/BreakableWall55" index="3" unique_id=97193038]
 visible = false
@@ -6507,7 +6510,7 @@ transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -44,
 break_speed = 20.0
 
 [node name="MeshInstance3D" parent="RoomC/Geometry/BreakableWall56" index="1" unique_id=1302427689]
-surface_material_override/0 = SubResource("StandardMaterial3D_esor4")
+surface_material_override/0 = SubResource("StandardMaterial3D_5sibt")
 
 [node name="Label3D" parent="RoomC/Geometry/BreakableWall56" index="3" unique_id=97193038]
 visible = false
@@ -6518,7 +6521,7 @@ transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -44,
 break_speed = 20.0
 
 [node name="MeshInstance3D" parent="RoomC/Geometry/BreakableWall57" index="1" unique_id=1302427689]
-surface_material_override/0 = SubResource("StandardMaterial3D_nessl")
+surface_material_override/0 = SubResource("StandardMaterial3D_52n3b")
 
 [node name="Label3D" parent="RoomC/Geometry/BreakableWall57" index="3" unique_id=97193038]
 visible = false
@@ -6529,7 +6532,7 @@ transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -44,
 break_speed = 20.0
 
 [node name="MeshInstance3D" parent="RoomC/Geometry/BreakableWall58" index="1" unique_id=1302427689]
-surface_material_override/0 = SubResource("StandardMaterial3D_ubplg")
+surface_material_override/0 = SubResource("StandardMaterial3D_syokx")
 
 [node name="Label3D" parent="RoomC/Geometry/BreakableWall58" index="3" unique_id=97193038]
 visible = false
@@ -6540,7 +6543,7 @@ transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -44,
 break_speed = 20.0
 
 [node name="MeshInstance3D" parent="RoomC/Geometry/BreakableWall59" index="1" unique_id=1302427689]
-surface_material_override/0 = SubResource("StandardMaterial3D_5sibt")
+surface_material_override/0 = SubResource("StandardMaterial3D_avmrq")
 
 [node name="Label3D" parent="RoomC/Geometry/BreakableWall59" index="3" unique_id=97193038]
 visible = false
@@ -6551,7 +6554,7 @@ transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -44,
 break_speed = 20.0
 
 [node name="MeshInstance3D" parent="RoomC/Geometry/BreakableWall60" index="1" unique_id=1302427689]
-surface_material_override/0 = SubResource("StandardMaterial3D_52n3b")
+surface_material_override/0 = SubResource("StandardMaterial3D_feux1")
 
 [node name="Label3D" parent="RoomC/Geometry/BreakableWall60" index="3" unique_id=97193038]
 visible = false
@@ -6562,7 +6565,7 @@ transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -44,
 break_speed = 20.0
 
 [node name="MeshInstance3D" parent="RoomC/Geometry/BreakableWall61" index="1" unique_id=1302427689]
-surface_material_override/0 = SubResource("StandardMaterial3D_syokx")
+surface_material_override/0 = SubResource("StandardMaterial3D_4mmc8")
 
 [node name="Label3D" parent="RoomC/Geometry/BreakableWall61" index="3" unique_id=97193038]
 visible = false
@@ -6573,7 +6576,7 @@ transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -44,
 break_speed = 20.0
 
 [node name="MeshInstance3D" parent="RoomC/Geometry/BreakableWall62" index="1" unique_id=1302427689]
-surface_material_override/0 = SubResource("StandardMaterial3D_avmrq")
+surface_material_override/0 = SubResource("StandardMaterial3D_km7ip")
 
 [node name="Label3D" parent="RoomC/Geometry/BreakableWall62" index="3" unique_id=97193038]
 visible = false
@@ -6584,7 +6587,7 @@ transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -44,
 break_speed = 20.0
 
 [node name="MeshInstance3D" parent="RoomC/Geometry/BreakableWall63" index="1" unique_id=1302427689]
-surface_material_override/0 = SubResource("StandardMaterial3D_feux1")
+surface_material_override/0 = SubResource("StandardMaterial3D_yq71e")
 
 [node name="Label3D" parent="RoomC/Geometry/BreakableWall63" index="3" unique_id=97193038]
 visible = false
@@ -6595,7 +6598,7 @@ transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -44,
 break_speed = 20.0
 
 [node name="MeshInstance3D" parent="RoomC/Geometry/BreakableWall64" index="1" unique_id=1302427689]
-surface_material_override/0 = SubResource("StandardMaterial3D_4mmc8")
+surface_material_override/0 = SubResource("StandardMaterial3D_ma0c0")
 
 [node name="Label3D" parent="RoomC/Geometry/BreakableWall64" index="3" unique_id=97193038]
 visible = false
@@ -6606,7 +6609,7 @@ transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -44,
 break_speed = 20.0
 
 [node name="MeshInstance3D" parent="RoomC/Geometry/BreakableWall65" index="1" unique_id=1302427689]
-surface_material_override/0 = SubResource("StandardMaterial3D_km7ip")
+surface_material_override/0 = SubResource("StandardMaterial3D_j3ap7")
 
 [node name="Label3D" parent="RoomC/Geometry/BreakableWall65" index="3" unique_id=97193038]
 visible = false
@@ -6617,7 +6620,7 @@ transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -44,
 break_speed = 20.0
 
 [node name="MeshInstance3D" parent="RoomC/Geometry/BreakableWall66" index="1" unique_id=1302427689]
-surface_material_override/0 = SubResource("StandardMaterial3D_yq71e")
+surface_material_override/0 = SubResource("StandardMaterial3D_2y78q")
 
 [node name="Label3D" parent="RoomC/Geometry/BreakableWall66" index="3" unique_id=97193038]
 visible = false
@@ -6628,7 +6631,7 @@ transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -44,
 break_speed = 20.0
 
 [node name="MeshInstance3D" parent="RoomC/Geometry/BreakableWall67" index="1" unique_id=1302427689]
-surface_material_override/0 = SubResource("StandardMaterial3D_ma0c0")
+surface_material_override/0 = SubResource("StandardMaterial3D_esrnc")
 
 [node name="Label3D" parent="RoomC/Geometry/BreakableWall67" index="3" unique_id=97193038]
 visible = false
@@ -6639,7 +6642,7 @@ transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -44,
 break_speed = 20.0
 
 [node name="MeshInstance3D" parent="RoomC/Geometry/BreakableWall68" index="1" unique_id=1302427689]
-surface_material_override/0 = SubResource("StandardMaterial3D_j3ap7")
+surface_material_override/0 = SubResource("StandardMaterial3D_gn6ah")
 
 [node name="Label3D" parent="RoomC/Geometry/BreakableWall68" index="3" unique_id=97193038]
 visible = false
@@ -6650,7 +6653,7 @@ transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -44,
 break_speed = 20.0
 
 [node name="MeshInstance3D" parent="RoomC/Geometry/BreakableWall69" index="1" unique_id=1302427689]
-surface_material_override/0 = SubResource("StandardMaterial3D_2y78q")
+surface_material_override/0 = SubResource("StandardMaterial3D_13vi5")
 
 [node name="Label3D" parent="RoomC/Geometry/BreakableWall69" index="3" unique_id=97193038]
 visible = false
@@ -6661,7 +6664,7 @@ transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -44,
 break_speed = 20.0
 
 [node name="MeshInstance3D" parent="RoomC/Geometry/BreakableWall70" index="1" unique_id=1302427689]
-surface_material_override/0 = SubResource("StandardMaterial3D_esrnc")
+surface_material_override/0 = SubResource("StandardMaterial3D_ptfc8")
 
 [node name="Label3D" parent="RoomC/Geometry/BreakableWall70" index="3" unique_id=97193038]
 visible = false
@@ -6672,7 +6675,7 @@ transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -44,
 break_speed = 20.0
 
 [node name="MeshInstance3D" parent="RoomC/Geometry/BreakableWall71" index="1" unique_id=1302427689]
-surface_material_override/0 = SubResource("StandardMaterial3D_gn6ah")
+surface_material_override/0 = SubResource("StandardMaterial3D_cwlxd")
 
 [node name="Label3D" parent="RoomC/Geometry/BreakableWall71" index="3" unique_id=97193038]
 visible = false
@@ -6683,7 +6686,7 @@ transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -44,
 break_speed = 20.0
 
 [node name="MeshInstance3D" parent="RoomC/Geometry/BreakableWall72" index="1" unique_id=1302427689]
-surface_material_override/0 = SubResource("StandardMaterial3D_13vi5")
+surface_material_override/0 = SubResource("StandardMaterial3D_ethfn")
 
 [node name="Label3D" parent="RoomC/Geometry/BreakableWall72" index="3" unique_id=97193038]
 visible = false
@@ -6694,7 +6697,7 @@ transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -44,
 break_speed = 20.0
 
 [node name="MeshInstance3D" parent="RoomC/Geometry/BreakableWall28" index="1" unique_id=1302427689]
-surface_material_override/0 = SubResource("StandardMaterial3D_ptfc8")
+surface_material_override/0 = SubResource("StandardMaterial3D_f2lsn")
 
 [node name="Label3D" parent="RoomC/Geometry/BreakableWall28" index="3" unique_id=97193038]
 visible = false
@@ -6720,7 +6723,7 @@ transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -44,
 break_speed = 20.0
 
 [node name="MeshInstance3D" parent="RoomC/Geometry/BreakableWall29" index="1" unique_id=1302427689]
-surface_material_override/0 = SubResource("StandardMaterial3D_cwlxd")
+surface_material_override/0 = SubResource("StandardMaterial3D_8jol8")
 
 [node name="Label3D" parent="RoomC/Geometry/BreakableWall29" index="3" unique_id=97193038]
 visible = false
@@ -6731,15 +6734,16 @@ transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -44,
 break_speed = 20.0
 
 [node name="MeshInstance3D" parent="RoomC/Geometry/BreakableWall30" index="1" unique_id=1302427689]
-surface_material_override/0 = SubResource("StandardMaterial3D_ethfn")
+surface_material_override/0 = SubResource("StandardMaterial3D_ipwea")
 
 [node name="Label3D" parent="RoomC/Geometry/BreakableWall30" index="3" unique_id=97193038]
 visible = false
 text = "20 m/s"
 
-[node name="Checkpoint3" parent="RoomC/Geometry" unique_id=1475168635 instance=ExtResource("11_bvs0l")]
+[node name="Checkpoint3" parent="RoomC/Geometry" unique_id=1475168635 node_paths=PackedStringArray("reset_nodes") instance=ExtResource("11_bvs0l")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -14, 6, -115)
 checkpoint_number = 3
+reset_nodes = [NodePath("../../../RoomD/Button"), NodePath("../../../RoomD/Geometry/SpeedGate")]
 
 [node name="RunSplit" parent="RoomC/Geometry" unique_id=2120869639 instance=ExtResource("16_25303")]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -14, 6, -114)
@@ -8731,28 +8735,28 @@ transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -56,
 
 [node name="GeneratedWalls2" type="Node3D" parent="RoomF/Geometry" unique_id=1469477237]
 
-[node name="Generated_E_-177_4m" type="StaticBody3D" parent="RoomF/Geometry/GeneratedWalls2" unique_id=1558021890 instance=ExtResource("5_ua7kj")]
+[node name="Generated_E_-177_4m" parent="RoomF/Geometry/GeneratedWalls2" unique_id=1558021890 instance=ExtResource("5_ua7kj")]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -40, 0, -177)
 
 [node name="Generated_E_-177_4m3" parent="RoomF/Geometry/GeneratedWalls2" unique_id=1752103277 instance=ExtResource("5_ua7kj")]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -40, 0, -185)
 
-[node name="Generated_W_-185_8m" type="StaticBody3D" parent="RoomF/Geometry/GeneratedWalls2" unique_id=1733615347 instance=ExtResource("4_01x3r")]
+[node name="Generated_W_-185_8m" parent="RoomF/Geometry/GeneratedWalls2" unique_id=1733615347 instance=ExtResource("4_01x3r")]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -56, 0, -177)
 
-[node name="Generated_W_-177_4m" type="StaticBody3D" parent="RoomF/Geometry/GeneratedWalls2" unique_id=2016211902 instance=ExtResource("5_ua7kj")]
+[node name="Generated_W_-177_4m" parent="RoomF/Geometry/GeneratedWalls2" unique_id=2016211902 instance=ExtResource("5_ua7kj")]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -56, 0, -173)
 
 [node name="Generated_W_-177_4m2" parent="RoomF/Geometry/GeneratedWalls2" unique_id=326865678 instance=ExtResource("5_ua7kj")]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -56, 1, -173)
 
-[node name="Generated_N_-56_8m" type="StaticBody3D" parent="RoomF/Geometry/GeneratedWalls2" unique_id=449495689 instance=ExtResource("4_01x3r")]
+[node name="Generated_N_-56_8m" parent="RoomF/Geometry/GeneratedWalls2" unique_id=449495689 instance=ExtResource("4_01x3r")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -56, 0, -185)
 
-[node name="Generated_N_-48_8m" type="StaticBody3D" parent="RoomF/Geometry/GeneratedWalls2" unique_id=2123933612 instance=ExtResource("4_01x3r")]
+[node name="Generated_N_-48_8m" parent="RoomF/Geometry/GeneratedWalls2" unique_id=2123933612 instance=ExtResource("4_01x3r")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -48, 0, -185)
 
-[node name="Generated_S_-56_8m" type="StaticBody3D" parent="RoomF/Geometry/GeneratedWalls2" unique_id=163912239 instance=ExtResource("4_01x3r")]
+[node name="Generated_S_-56_8m" parent="RoomF/Geometry/GeneratedWalls2" unique_id=163912239 instance=ExtResource("4_01x3r")]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -48, 0, -173)
 
 [node name="Generated_E_-185_8m2" parent="RoomF/Geometry/GeneratedWalls2" unique_id=573313894 instance=ExtResource("4_01x3r")]
@@ -8791,7 +8795,7 @@ transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -48,
 [node name="Generated_S_-56_8m3" parent="RoomF/Geometry/GeneratedWalls2" unique_id=1184408058 instance=ExtResource("4_01x3r")]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -48, 6, -173)
 
-[node name="Generated_S_-48_8m" type="StaticBody3D" parent="RoomF/Geometry/GeneratedWalls2" unique_id=3748424 instance=ExtResource("4_01x3r")]
+[node name="Generated_S_-48_8m" parent="RoomF/Geometry/GeneratedWalls2" unique_id=3748424 instance=ExtResource("4_01x3r")]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -40, 0, -173)
 
 [node name="Generated_S_-48_8m2" parent="RoomF/Geometry/GeneratedWalls2" unique_id=1360370647 instance=ExtResource("4_01x3r")]
@@ -9051,9 +9055,10 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -47, 0, -182)
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.22, 1.5, -1)
 surface_material_override/0 = SubResource("StandardMaterial3D_rfcnd")
 
-[node name="Checkpoint6" parent="RoomF/Geometry/floorf" unique_id=1529927064 instance=ExtResource("11_bvs0l")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -75, 4, -175)
+[node name="Checkpoint6" parent="RoomF/Geometry/floorf" unique_id=1529927064 node_paths=PackedStringArray("reset_nodes") instance=ExtResource("11_bvs0l")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -75, 4, -175)
 checkpoint_number = 6
+reset_nodes = [NodePath("../../../../RoomG/Geometry/Box"), NodePath("../../../../RoomG/YellowButton"), NodePath("../../../../RoomG/CubeGate"), NodePath("../PlayerGate"), NodePath("../../../../RoomG/CubeBreakableWall")]
 
 [node name="RunSplit2" parent="RoomF/Geometry/floorf" unique_id=1106184952 instance=ExtResource("16_25303")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -74, 4, -175)
@@ -9071,19 +9076,19 @@ count_boxes = false
 
 [node name="CollisionShape3D" parent="RoomF/Geometry/floorf/PlayerGate" index="0" unique_id=1732465276]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.5, 1.5, -0.2)
-shape = SubResource("BoxShape3D_ts1hv")
+shape = SubResource("BoxShape3D_wegx7")
 
 [node name="MeshInstance3D" parent="RoomF/Geometry/floorf/PlayerGate" index="1" unique_id=466165468]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.5, 1.5, -0.2)
 material_override = SubResource("StandardMaterial3D_qa7qo")
-mesh = SubResource("BoxMesh_gnm6c")
+mesh = SubResource("BoxMesh_pxnx0")
 
 [node name="Label" parent="RoomF/Geometry/floorf/PlayerGate" index="3" unique_id=683878333]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.5, 1.9, 0)
 text = "16 m/s"
 
 [node name="RedDoor" parent="RoomF/Geometry/floorf" unique_id=609016042 instance=ExtResource("7_01x3r")]
-transform = Transform3D(-8.64, 0, 8.7422755e-08, 0, 1.9000001, 0, -7.5533285e-07, 0, -0.9999997, -87, -11, -126)
+transform = Transform3D(8.64, 0, -1.748455e-07, 0, 1.9000001, 0, 1.5106657e-06, 0, 0.9999997, -103, -11, -126)
 door_colour = Color(0.85839653, 0, 0.08756075, 1)
 
 [node name="Pillar3" parent="RoomF/Geometry/floorf" unique_id=191203254 instance=ExtResource("10_cj3ca")]
@@ -9124,31 +9129,31 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -40, 3, -181)
 
 [node name="GeneratedWalls" type="Node3D" parent="RoomF/Geometry" unique_id=1424903985]
 
-[node name="Generated_N_-40_8m" type="StaticBody3D" parent="RoomF/Geometry/GeneratedWalls" unique_id=1442018931 instance=ExtResource("4_01x3r")]
+[node name="Generated_N_-40_8m" parent="RoomF/Geometry/GeneratedWalls" unique_id=1442018931 instance=ExtResource("4_01x3r")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -40, 0, -181)
 
-[node name="Generated_N_-32_8m" type="StaticBody3D" parent="RoomF/Geometry/GeneratedWalls" unique_id=39503645 instance=ExtResource("4_01x3r")]
+[node name="Generated_N_-32_8m" parent="RoomF/Geometry/GeneratedWalls" unique_id=39503645 instance=ExtResource("4_01x3r")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -32, 0, -181)
 
-[node name="Generated_N_-24_8m" type="StaticBody3D" parent="RoomF/Geometry/GeneratedWalls" unique_id=1543501559 instance=ExtResource("4_01x3r")]
+[node name="Generated_N_-24_8m" parent="RoomF/Geometry/GeneratedWalls" unique_id=1543501559 instance=ExtResource("4_01x3r")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -24, 0, -181)
 
-[node name="Generated_N_-16_8m" type="StaticBody3D" parent="RoomF/Geometry/GeneratedWalls" unique_id=1656230583 instance=ExtResource("4_01x3r")]
+[node name="Generated_N_-16_8m" parent="RoomF/Geometry/GeneratedWalls" unique_id=1656230583 instance=ExtResource("4_01x3r")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -16, 0, -181)
 
-[node name="Generated_S_-40_8m" type="StaticBody3D" parent="RoomF/Geometry/GeneratedWalls" unique_id=434448291 instance=ExtResource("4_01x3r")]
+[node name="Generated_S_-40_8m" parent="RoomF/Geometry/GeneratedWalls" unique_id=434448291 instance=ExtResource("4_01x3r")]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -32, 0, -177)
 
-[node name="Generated_S_-32_8m" type="StaticBody3D" parent="RoomF/Geometry/GeneratedWalls" unique_id=15601759 instance=ExtResource("4_01x3r")]
+[node name="Generated_S_-32_8m" parent="RoomF/Geometry/GeneratedWalls" unique_id=15601759 instance=ExtResource("4_01x3r")]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -24, 0, -177)
 
-[node name="Generated_S_-24_8m" type="StaticBody3D" parent="RoomF/Geometry/GeneratedWalls" unique_id=380585284 instance=ExtResource("4_01x3r")]
+[node name="Generated_S_-24_8m" parent="RoomF/Geometry/GeneratedWalls" unique_id=380585284 instance=ExtResource("4_01x3r")]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -16, 0, -177)
 
-[node name="Generated_S_-16_8m" type="StaticBody3D" parent="RoomF/Geometry/GeneratedWalls" unique_id=1207685853 instance=ExtResource("4_01x3r")]
+[node name="Generated_S_-16_8m" parent="RoomF/Geometry/GeneratedWalls" unique_id=1207685853 instance=ExtResource("4_01x3r")]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -8, 0, -177)
 
-[node name="Generated_E_-181_4m" type="StaticBody3D" parent="RoomF/Geometry/GeneratedWalls" unique_id=2138787820 instance=ExtResource("5_ua7kj")]
+[node name="Generated_E_-181_4m" parent="RoomF/Geometry/GeneratedWalls" unique_id=2138787820 instance=ExtResource("5_ua7kj")]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -8, 0, -181)
 
 [node name="ExitDoorF" parent="." unique_id=1930933289 instance=ExtResource("7_01x3r")]
@@ -9158,11 +9163,11 @@ door_colour = Color(0, 0.61748517, 0.28823048, 1)
 [node name="RoomG" type="Node3D" parent="." unique_id=1470727026]
 
 [node name="BlueDoor" parent="RoomG" unique_id=1291632889 instance=ExtResource("7_01x3r")]
-transform = Transform3D(6.8200006, 0, 0, 0, 1, 0, 0, 0, 1, -88, -1, -155)
+transform = Transform3D(-6.82, 0, 8.742277e-08, 0, 0.99999994, 0, -5.9622334e-07, 0, -0.99999994, -74, -1, -155)
 door_colour = Color(4.1392445e-06, 0.54735655, 0.7077172, 1)
 
 [node name="YellowButton" parent="RoomG" unique_id=998316785 instance=ExtResource("11_vqd15")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -88, 4, -174.38799)
+transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, -88, 4, -174.23206)
 type = 1
 time = 1000.0
 idle_color = Color(0.7142209, 0.571914, 1.1551381e-06, 1)
@@ -9172,79 +9177,79 @@ active_color = Color(0.9526883, 0.827562, 1.1551381e-06, 1)
 
 [node name="GeneratedWalls" type="Node3D" parent="RoomG/Geometry" unique_id=1286860717]
 
-[node name="Generated_N_-100_8m" type="StaticBody3D" parent="RoomG/Geometry/GeneratedWalls" unique_id=1511773946 instance=ExtResource("4_01x3r")]
+[node name="Generated_N_-100_8m" parent="RoomG/Geometry/GeneratedWalls" unique_id=1511773946 instance=ExtResource("4_01x3r")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -100, 4, -177)
 
-[node name="Generated_N_-92_8m" type="StaticBody3D" parent="RoomG/Geometry/GeneratedWalls" unique_id=1927869650 instance=ExtResource("4_01x3r")]
+[node name="Generated_N_-92_8m" parent="RoomG/Geometry/GeneratedWalls" unique_id=1927869650 instance=ExtResource("4_01x3r")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -92, 4, -177)
 
-[node name="Generated_N_-84_8m" type="StaticBody3D" parent="RoomG/Geometry/GeneratedWalls" unique_id=861337018 instance=ExtResource("4_01x3r")]
+[node name="Generated_N_-84_8m" parent="RoomG/Geometry/GeneratedWalls" unique_id=861337018 instance=ExtResource("4_01x3r")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -84, 4, -177)
 
-[node name="Generated_E_-169_8m" type="StaticBody3D" parent="RoomG/Geometry/GeneratedWalls" unique_id=1324494482 instance=ExtResource("4_01x3r")]
+[node name="Generated_E_-169_8m" parent="RoomG/Geometry/GeneratedWalls" unique_id=1324494482 instance=ExtResource("4_01x3r")]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -76, 4, -169)
 
-[node name="Generated_E_-161_8m" type="StaticBody3D" parent="RoomG/Geometry/GeneratedWalls" unique_id=1539361650 instance=ExtResource("4_01x3r")]
+[node name="Generated_E_-161_8m" parent="RoomG/Geometry/GeneratedWalls" unique_id=1539361650 instance=ExtResource("4_01x3r")]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -76, 4, -161)
 
-[node name="Generated_E_-153_8m" type="StaticBody3D" parent="RoomG/Geometry/GeneratedWalls" unique_id=663631857 instance=ExtResource("4_01x3r")]
+[node name="Generated_E_-153_8m" parent="RoomG/Geometry/GeneratedWalls" unique_id=663631857 instance=ExtResource("4_01x3r")]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -76, 4, -153)
 
-[node name="Generated_E_-145_8m" type="StaticBody3D" parent="RoomG/Geometry/GeneratedWalls" unique_id=1013782034 instance=ExtResource("4_01x3r")]
+[node name="Generated_E_-145_8m" parent="RoomG/Geometry/GeneratedWalls" unique_id=1013782034 instance=ExtResource("4_01x3r")]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -76, 4, -145)
 
-[node name="Generated_E_-137_8m" type="StaticBody3D" parent="RoomG/Geometry/GeneratedWalls" unique_id=2078408532 instance=ExtResource("4_01x3r")]
+[node name="Generated_E_-137_8m" parent="RoomG/Geometry/GeneratedWalls" unique_id=2078408532 instance=ExtResource("4_01x3r")]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -76, 4, -137)
 
-[node name="Generated_E_-129_8m" type="StaticBody3D" parent="RoomG/Geometry/GeneratedWalls" unique_id=249903012 instance=ExtResource("4_01x3r")]
+[node name="Generated_E_-129_8m" parent="RoomG/Geometry/GeneratedWalls" unique_id=249903012 instance=ExtResource("4_01x3r")]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -76, 4, -129)
 
-[node name="Generated_E_-121_8m" type="StaticBody3D" parent="RoomG/Geometry/GeneratedWalls" unique_id=474016698 instance=ExtResource("4_01x3r")]
+[node name="Generated_E_-121_8m" parent="RoomG/Geometry/GeneratedWalls" unique_id=474016698 instance=ExtResource("4_01x3r")]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -76, 4, -121)
 
-[node name="Generated_E_-113_8m" type="StaticBody3D" parent="RoomG/Geometry/GeneratedWalls" unique_id=1624492128 instance=ExtResource("4_01x3r")]
+[node name="Generated_E_-113_8m" parent="RoomG/Geometry/GeneratedWalls" unique_id=1624492128 instance=ExtResource("4_01x3r")]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -76, 4, -113)
 
-[node name="Generated_E_-105_8m" type="StaticBody3D" parent="RoomG/Geometry/GeneratedWalls" unique_id=235057055 instance=ExtResource("4_01x3r")]
+[node name="Generated_E_-105_8m" parent="RoomG/Geometry/GeneratedWalls" unique_id=235057055 instance=ExtResource("4_01x3r")]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -76, 4, -105)
 
-[node name="Generated_W_-177_8m" type="StaticBody3D" parent="RoomG/Geometry/GeneratedWalls" unique_id=1601539193 instance=ExtResource("4_01x3r")]
+[node name="Generated_W_-177_8m" parent="RoomG/Geometry/GeneratedWalls" unique_id=1601539193 instance=ExtResource("4_01x3r")]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -100, 4, -169)
 
-[node name="Generated_W_-169_8m" type="StaticBody3D" parent="RoomG/Geometry/GeneratedWalls" unique_id=1637469472 instance=ExtResource("4_01x3r")]
+[node name="Generated_W_-169_8m" parent="RoomG/Geometry/GeneratedWalls" unique_id=1637469472 instance=ExtResource("4_01x3r")]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -100, 4, -161)
 
-[node name="Generated_W_-161_8m" type="StaticBody3D" parent="RoomG/Geometry/GeneratedWalls" unique_id=11928103 instance=ExtResource("4_01x3r")]
+[node name="Generated_W_-161_8m" parent="RoomG/Geometry/GeneratedWalls" unique_id=11928103 instance=ExtResource("4_01x3r")]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -100, 4, -153)
 
-[node name="Generated_W_-153_8m" type="StaticBody3D" parent="RoomG/Geometry/GeneratedWalls" unique_id=1699635653 instance=ExtResource("4_01x3r")]
+[node name="Generated_W_-153_8m" parent="RoomG/Geometry/GeneratedWalls" unique_id=1699635653 instance=ExtResource("4_01x3r")]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -100, 4, -145)
 
-[node name="Generated_W_-145_8m" type="StaticBody3D" parent="RoomG/Geometry/GeneratedWalls" unique_id=1294380656 instance=ExtResource("4_01x3r")]
+[node name="Generated_W_-145_8m" parent="RoomG/Geometry/GeneratedWalls" unique_id=1294380656 instance=ExtResource("4_01x3r")]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -100, 4, -137)
 
-[node name="Generated_W_-137_8m" type="StaticBody3D" parent="RoomG/Geometry/GeneratedWalls" unique_id=2113960960 instance=ExtResource("4_01x3r")]
+[node name="Generated_W_-137_8m" parent="RoomG/Geometry/GeneratedWalls" unique_id=2113960960 instance=ExtResource("4_01x3r")]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -100, 4, -129)
 
-[node name="Generated_W_-129_8m" type="StaticBody3D" parent="RoomG/Geometry/GeneratedWalls" unique_id=205991713 instance=ExtResource("4_01x3r")]
+[node name="Generated_W_-129_8m" parent="RoomG/Geometry/GeneratedWalls" unique_id=205991713 instance=ExtResource("4_01x3r")]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -100, 4, -121)
 
-[node name="Generated_W_-121_8m" type="StaticBody3D" parent="RoomG/Geometry/GeneratedWalls" unique_id=51207589 instance=ExtResource("4_01x3r")]
+[node name="Generated_W_-121_8m" parent="RoomG/Geometry/GeneratedWalls" unique_id=51207589 instance=ExtResource("4_01x3r")]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -100, 4, -113)
 
-[node name="Generated_W_-113_8m" type="StaticBody3D" parent="RoomG/Geometry/GeneratedWalls" unique_id=273049729 instance=ExtResource("4_01x3r")]
+[node name="Generated_W_-113_8m" parent="RoomG/Geometry/GeneratedWalls" unique_id=273049729 instance=ExtResource("4_01x3r")]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -100, 4, -105)
 
-[node name="Generated_W_-105_8m" type="StaticBody3D" parent="RoomG/Geometry/GeneratedWalls" unique_id=1271756879 instance=ExtResource("4_01x3r")]
+[node name="Generated_W_-105_8m" parent="RoomG/Geometry/GeneratedWalls" unique_id=1271756879 instance=ExtResource("4_01x3r")]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -100, 4, -97)
 
-[node name="Generated_S_-100_8m" type="StaticBody3D" parent="RoomG/Geometry/GeneratedWalls" unique_id=379855408 instance=ExtResource("4_01x3r")]
+[node name="Generated_S_-100_8m" parent="RoomG/Geometry/GeneratedWalls" unique_id=379855408 instance=ExtResource("4_01x3r")]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -92, 4, -97)
 
-[node name="Generated_S_-92_8m" type="StaticBody3D" parent="RoomG/Geometry/GeneratedWalls" unique_id=362870501 instance=ExtResource("4_01x3r")]
+[node name="Generated_S_-92_8m" parent="RoomG/Geometry/GeneratedWalls" unique_id=362870501 instance=ExtResource("4_01x3r")]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -84, 4, -97)
 
-[node name="Generated_S_-84_8m" type="StaticBody3D" parent="RoomG/Geometry/GeneratedWalls" unique_id=360009269 instance=ExtResource("4_01x3r")]
+[node name="Generated_S_-84_8m" parent="RoomG/Geometry/GeneratedWalls" unique_id=360009269 instance=ExtResource("4_01x3r")]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -76, 4, -97)
 
 [node name="Generated_N_-100_8m2" parent="RoomG/Geometry/GeneratedWalls" unique_id=1795902369 instance=ExtResource("4_01x3r")]
@@ -9809,12 +9814,12 @@ transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -76,
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -76, -11, -177)
 
 [node name="MeshInstance3D2" type="MeshInstance3D" parent="RoomG/Geometry/GeneratedWalls/StaticBody3D" unique_id=1050972655]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 51.000023, 10, 12)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 42.00003, 10, 12)
 mesh = SubResource("BoxMesh_jhdtp")
 surface_material_override/0 = SubResource("StandardMaterial3D_ffp3j")
 
 [node name="CollisionShape3D2" type="CollisionShape3D" parent="RoomG/Geometry/GeneratedWalls/StaticBody3D" unique_id=1279805661]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8, 0, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 42.5, 10, 12)
 shape = SubResource("BoxShape3D_tb07l")
 debug_fill = false
 
@@ -10855,12 +10860,12 @@ mode = 1
 
 [node name="CollisionShape3D" parent="RoomG/CubeGate" index="0" unique_id=1732465276]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.5, 1.5, -0.2)
-shape = SubResource("BoxShape3D_5ira7")
+shape = SubResource("BoxShape3D_d1n27")
 
 [node name="MeshInstance3D" parent="RoomG/CubeGate" index="1" unique_id=466165468]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.5, 1.5, -0.2)
 material_override = SubResource("StandardMaterial3D_gnm6c")
-mesh = SubResource("BoxMesh_f2lsn")
+mesh = SubResource("BoxMesh_gj21n")
 
 [node name="Label" parent="RoomG/CubeGate" index="3" unique_id=683878333]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.5, 1.9, 0)
@@ -10871,7 +10876,7 @@ transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, -76,
 break_speed = 9.0
 
 [node name="GreenPlate" parent="RoomG" unique_id=430280030 instance=ExtResource("17_apk45")]
-transform = Transform3D(8.16, 0, 0, 0, 1, 0, 0, 0, 6.560001, -82, -14, -118)
+transform = Transform3D(8.16, 0, 0, 0, 1, 0, 0, 0, 6.560001, -82, -14, -117.5)
 idle_color = Color(0.2539184, 0.58509296, 0, 1)
 active_color = Color(0.10644051, 0.8753374, 0, 1)
 
@@ -10904,6 +10909,24 @@ transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, -93.
 [node name="Door" parent="." unique_id=2030522320 instance=ExtResource("7_01x3r")]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -93.75, -14, -97)
 door_colour = Color(2.5509298e-06, 0.70526856, 0.19334504, 1)
+
+[node name="Wall" parent="." unique_id=1019632892 instance=ExtResource("3_2lx8q")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -28, 18, -25)
+
+[node name="Wall2" parent="." unique_id=475396526 instance=ExtResource("3_2lx8q")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -30, 18, -25)
+
+[node name="Kill Zone3" parent="." unique_id=1062104892 instance=ExtResource("15_338c1")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -35, 13, -29)
+size = Vector3(20, 2, 8)
+
+[node name="Wall3" parent="." unique_id=1009084310 instance=ExtResource("5_ua7kj")]
+transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, -26, 18, 23)
+
+[node name="JumpPad" parent="." unique_id=271915712 instance=ExtResource("24_ve5dk")]
+transform = Transform3D(0.99999994, 0, 0, 0, 0.99999994, 0, 0, 0, 1, -94.5, -14, -94)
+launch_velocity = Vector3(0, 0, 0)
+cooldown = 0.4
 
 [editable path="RoomC/Geometry/BreakableWall"]
 [editable path="RoomC/Geometry/BreakableWall2"]

@@ -25,28 +25,28 @@
 [sub_resource type="BoxMesh" id="BoxMesh_tb07l"]
 size = Vector3(8, 3, 0.2)
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_k5rdb"]
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_mkt5n"]
 resource_local_to_scene = true
 albedo_color = Color(0.92941177, 0, 0, 1)
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_858d1"]
-albedo_color = Color(0, 0, 1, 1)
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_2u1kl"]
+albedo_color = Color(0, 0.827451, 0.827451, 1)
 emission_enabled = true
 emission = Color(0, 0, 1, 1)
 emission_energy_multiplier = 0.75
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_qkyi5"]
-albedo_color = Color(1, 1, 0, 1)
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_swmp8"]
+albedo_color = Color(0, 0.827451, 0.827451, 1)
 emission_enabled = true
 emission = Color(1, 1, 0, 1)
 emission_energy_multiplier = 0.75
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ho4s2"]
-albedo_color = Color(0, 1, 0, 1)
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_jiu4y"]
+albedo_color = Color(0, 0.827451, 0.827451, 1)
 emission_enabled = true
 emission = Color(0, 1, 0, 1)
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_mkt5n"]
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_630gs"]
 resource_local_to_scene = true
 albedo_color = Color(0.92941177, 0, 0, 1)
 
@@ -1004,7 +1004,7 @@ idle_color = Color(0.14117648, 0.2784314, 0.5137255, 1)
 active_color = Color(0.39215687, 0.7294118, 1, 1)
 
 [node name="Mesh" parent="Geometry/Part 1/TempFloors/temp3/BluePlate" index="0" unique_id=759516211]
-surface_material_override/0 = SubResource("StandardMaterial3D_k5rdb")
+surface_material_override/0 = SubResource("StandardMaterial3D_mkt5n")
 
 [node name="GreenPlate" parent="Geometry/Part 1/TempFloors/temp3" unique_id=1514768870 instance=ExtResource("4_jdr1m")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 48, 12, -8)
@@ -1047,7 +1047,7 @@ transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 30, 
 transform = Transform3D(1, 0, -1.7484555e-07, 0, 1, 0, 1.7484555e-07, 0, 1, 22, 0, -24)
 
 [node name="MeshInstance3D" parent="Geometry/Part 1/TempFloors/temp4/BlueDoor/AnimatableBody3D" parent_id_path=PackedInt32Array(1529213710, 1131334664) index="0" unique_id=172878039]
-surface_material_override/0 = SubResource("StandardMaterial3D_858d1")
+surface_material_override/0 = SubResource("StandardMaterial3D_2u1kl")
 
 [node name="AreaLight3D" type="AreaLight3D" parent="Geometry/Part 1/TempFloors/temp4/BlueDoor/AnimatableBody3D" parent_id_path=PackedInt32Array(1529213710, 1131334664) index="2" unique_id=884066610]
 transform = Transform3D(-1, 0, 8.742277e-08, 0, 1, 0, -8.742277e-08, 0, -1, 1, 1, 0)
@@ -1061,7 +1061,7 @@ area_size = Vector2(1.6, 4)
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 30, 0, 3)
 
 [node name="MeshInstance3D" parent="Geometry/Part 1/TempFloors/temp4/YellowDoor/AnimatableBody3D" parent_id_path=PackedInt32Array(1002102877, 1131334664) index="0" unique_id=172878039]
-surface_material_override/0 = SubResource("StandardMaterial3D_qkyi5")
+surface_material_override/0 = SubResource("StandardMaterial3D_swmp8")
 
 [node name="AreaLight3D" type="AreaLight3D" parent="Geometry/Part 1/TempFloors/temp4/YellowDoor/AnimatableBody3D" parent_id_path=PackedInt32Array(1002102877, 1131334664) index="2" unique_id=1995472294]
 transform = Transform3D(-1, 0, 8.742277e-08, 0, 1, 0, -8.742277e-08, 0, -1, 1, 1, 0)
@@ -1075,7 +1075,7 @@ area_size = Vector2(1.6, 4)
 transform = Transform3D(-1.3113416e-07, 0, -1, 0, 3, 0, 3, 0, -4.371139e-08, 54, 12, -15)
 
 [node name="MeshInstance3D" parent="Geometry/Part 1/TempFloors/temp4/GreenDoor/AnimatableBody3D" parent_id_path=PackedInt32Array(1492517172, 1131334664) index="0" unique_id=172878039]
-surface_material_override/0 = SubResource("StandardMaterial3D_ho4s2")
+surface_material_override/0 = SubResource("StandardMaterial3D_jiu4y")
 
 [node name="AreaLight3D" type="AreaLight3D" parent="Geometry/Part 1/TempFloors/temp4/GreenDoor/AnimatableBody3D" parent_id_path=PackedInt32Array(1492517172, 1131334664) index="2" unique_id=196254206]
 transform = Transform3D(-1, 0, 8.742277e-08, 0, 1, 0, -8.742277e-08, 0, -1, 1, 1, 0)
@@ -1246,7 +1246,7 @@ idle_color = Color(0.5019608, 0.3137255, 0, 1)
 active_color = Color(1, 0.81960785, 0.4, 1)
 
 [node name="Mesh" parent="Geometry/Part 1/TempFloors/temp8/YellowButton" index="0" unique_id=584975567]
-surface_material_override/0 = SubResource("StandardMaterial3D_mkt5n")
+surface_material_override/0 = SubResource("StandardMaterial3D_630gs")
 
 [node name="temp9" type="Node3D" parent="Geometry/Part 1/TempFloors" unique_id=316012701]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -16)
@@ -1815,6 +1815,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6, 0, -6)
 
 [node name="Finish" parent="Geometry/Part 1/Floor" unique_id=1716444885 instance=ExtResource("10_ho4s2")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 59, 11, 0)
+next_level = "uid://cu4ssha4j12a3"
 gold_time = 27.0
 silver_time = 31.0
 bronze_time = 35.0

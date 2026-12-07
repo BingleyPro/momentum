@@ -32,7 +32,9 @@ var material: StandardMaterial3D
 var is_on = false
 
 # Colours
-const COLOUR_DEFAULT = Color(0.712, 0.621, 0.246, 0.4)
+var idle_colour: Color
+var flash: Tween
+
 const COLOUR_ON = Color(0.0, 0.825, 0.21, 0.4)
 const COLOUR_FAIL = Color(0.863, 0.0, 0.0, 0.4)
 
@@ -40,14 +42,11 @@ func _ready() -> void:
 	collision_shape.shape = collision_shape.shape.duplicate()
 	mesh.mesh = mesh.mesh.duplicate()
 	
-	material = StandardMaterial3D.new()
-	material.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
-	material.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
-	material.cull_mode = BaseMaterial3D.CULL_DISABLED
-	material.albedo_color = COLOUR_DEFAULT
-	
-	mesh.material_override = material
-	
+	if not Engine.is_editor_hint():
+		material = mesh.material_override.duplicate()
+		mesh.material_override = material
+		idle_colour = material.albedo_color
+
 	rebuild()
 	
 	if Engine.is_editor_hint():
@@ -94,10 +93,15 @@ func _on_body_entered(body) -> void:
 	
 	elif not is_on:
 		label.text = "%.1f m/s" % speed
-		var tween = create_tween()
+		
+		if flash:
+			flash.kill()
+			
+		flash = create_tween()
 		material.albedo_color = COLOUR_FAIL
-		tween.tween_property(material, "albedo_color", COLOUR_DEFAULT, 0.6)
-		tween.tween_callback(
+
+		flash.tween_property(material, "albedo_color", idle_colour, 0.6)
+		flash.tween_callback(
 			func():
 				label.text = "%d m/s" % int(min_speed)
 		)
@@ -106,10 +110,13 @@ func _on_timeout() -> void:
 	_set_on(false)
 
 func _set_on(value) -> void:
+	if flash:
+		flash.kill()
+		
 	if value:
 		material.albedo_color = COLOUR_ON
 	else:
-		material.albedo_color = COLOUR_DEFAULT
+		material.albedo_color = idle_colour
 		
 	if value == is_on:
 		return
