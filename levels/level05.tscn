@@ -2285,8 +2285,9 @@ gate_type = 3
 inputs = [NodePath("../YellowDirect")]
 outputs = [NodePath("../YellowDoor1")]
 
-[node name="Player" parent="RoomA" unique_id=1333248885 instance=ExtResource("14_mf48c")]
+[node name="Player" parent="RoomA" unique_id=1333248885 node_paths=PackedStringArray("start_at_checkpoint") instance=ExtResource("14_mf48c")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -38, 1, 17)
+start_at_checkpoint = NodePath("../../RoomF/Geometry/floorf/Checkpoint6")
 
 [node name="BlueShortcut" parent="RoomA" unique_id=2146755634 node_paths=PackedStringArray("inputs", "outputs") instance=ExtResource("9_io7ik")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -40, 6, 9)
@@ -9082,11 +9083,11 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.5, 1.9, 0)
 text = "16 m/s"
 
 [node name="RedDoor" parent="RoomF/Geometry/floorf" unique_id=609016042 instance=ExtResource("7_01x3r")]
-transform = Transform3D(-8.64, 0, 8.7422755e-08, 0, 1.9000001, 0, -7.5533285e-07, 0, -0.9999997, -87, -5, -146)
+transform = Transform3D(-8.64, 0, 8.7422755e-08, 0, 1.9000001, 0, -7.5533285e-07, 0, -0.9999997, -87, -11, -126)
 door_colour = Color(0.85839653, 0, 0.08756075, 1)
 
 [node name="Pillar3" parent="RoomF/Geometry/floorf" unique_id=191203254 instance=ExtResource("10_cj3ca")]
-transform = Transform3D(0, -8.399999, 0, 5.184, 0, 0, 0, 0, 14, -89, -3, -141)
+transform = Transform3D(0, -8.399999, 0, 5.184, 0, 0, 0, 0, 14, -89, -2, -141)
 
 [node name="Floor" parent="RoomF/Geometry/floorf" unique_id=2010606950 instance=ExtResource("2_2lx8q")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -93, -10, -126)
@@ -10815,11 +10816,11 @@ transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, -56.
 transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, -55.33333, 4, -173)
 
 [node name="YellowDoor" parent="RoomG/Geometry" unique_id=1354247575 instance=ExtResource("7_01x3r")]
-transform = Transform3D(2.9802322e-08, -0.9999999, 0, 0, 0, -0.9999999, 0.9999999, -2.9802322e-08, 0, -80, 8, -172)
+transform = Transform3D(2.9802322e-08, -0.9999999, 0, 0, 0, -0.9999999, 0.9999999, -2.9802322e-08, 0, -80, 8, -169)
 door_colour = Color(0.8858527, 0.698361, 0, 1)
 
 [node name="Box" parent="RoomG/Geometry" unique_id=1848252623 instance=ExtResource("14_6wav4")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -81.5, 8.156496, -171)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -81.5, 8.156496, -168)
 physics_material_override = SubResource("PhysicsMaterial_jhdtp")
 
 [node name="LogicNode" parent="RoomG/Geometry" unique_id=1508207583 node_paths=PackedStringArray("inputs", "outputs") instance=ExtResource("9_io7ik")]
@@ -10849,7 +10850,7 @@ outputs = [NodePath("../../BlueDoor")]
 [node name="CubeGate" parent="RoomG" unique_id=869434951 instance=ExtResource("22_jhdtp")]
 transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, -76, -4, -147)
 size = Vector3(11, 3, 0.4)
-min_speed = 11.0
+min_speed = 8.0
 mode = 1
 
 [node name="CollisionShape3D" parent="RoomG/CubeGate" index="0" unique_id=1732465276]
@@ -10863,14 +10864,14 @@ mesh = SubResource("BoxMesh_f2lsn")
 
 [node name="Label" parent="RoomG/CubeGate" index="3" unique_id=683878333]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.5, 1.9, 0)
-text = "11 m/s"
+text = "8 m/s"
 
 [node name="CubeBreakableWall" parent="RoomG" unique_id=1796850103 instance=ExtResource("23_ts1hv")]
 transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, -76, -7, -138)
 break_speed = 9.0
 
 [node name="GreenPlate" parent="RoomG" unique_id=430280030 instance=ExtResource("17_apk45")]
-transform = Transform3D(8.16, 0, 0, 0, 1, 0, 0, 0, 6.560001, -82, -14, -119)
+transform = Transform3D(8.16, 0, 0, 0, 1, 0, 0, 0, 6.560001, -82, -14, -118)
 idle_color = Color(0.2539184, 0.58509296, 0, 1)
 active_color = Color(0.10644051, 0.8753374, 0, 1)
 
